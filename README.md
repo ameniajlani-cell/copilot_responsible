@@ -1,0 +1,246 @@
+# Ameni — moteur de recommandation d'expositions
+
+Module **autonome, déterministe et sans dépendance externe** pour le *Copilote
+responsable — Musée des réussites de l'Humanité*. Il répond uniquement à la
+question d'Ameni : **quelles expositions correspondent aux intérêts du visiteur,
+et pourquoi ?**
+
+- **Pas de RAG documentaire** : le baseline utilise uniquement les métadonnées
+  `category` et `tags` ; la version améliorée ajoute le titre, le niveau et la
+  nouveauté de session.
+- **Pas de planification** : `time_budget` est validé puis volontairement ignoré.
+  Mariem décide de l'ordre, des trajets et de la faisabilité.
+- **Pas de décision de sûreté** : Malak décide quand demander
+  `only_historical: true`. Ameni applique ce filtre strict et étiquette toujours
+  les projections fictives.
+- **Session uniquement** : aucun compte, cookie, historique persistant, appel
+  réseau ou écriture du profil visiteur.
+
+## Démarrage rapide
+
+Prérequis : **Python 3.10+**, bibliothèque standard uniquement.
+
+```bash
+# Tests unitaires et tests de contrat
+python3 -m unittest discover -s tests -t . -v
+
+# Évaluation réelle des deux versions (écrit results.json et RESULTS.md)
+python3 -m evaluation.ameni.run_evaluation
+
+# Démonstration des trois scénarios du jury
+python3 -m examples.ameni_demo
+
+# API JSON en ligne de commande
+python3 -m ameni_recommender \
+  --catalog data/ameni/exhibits.json \
+  --profile examples/ameni_profile.json \
+  --top-k 5
+
+# Alternative historique demandée par la couche de sûreté
+python3 -m ameni_recommender \
+  --catalog data/ameni/exhibits.json \
+  --profile examples/ameni_profile.json \
+  --only-historical --top-k 5 --output recommendations.json
+```
+
+Installation facultative en mode package : `python3 -m pip install -e .`, puis
+commande `ameni-recommend`.
+
+## Interface Python
+
+```python
+import json
+from ameni_recommender import recommend, recommend_baseline, recommend_diversified
+
+with open("data/ameni/exhibits.json", encoding="utf-8") as stream:
+    catalog = json.load(stream)
+
+profile = {
+    "interests": ["médecine", "environnement"],
+    "excluded_topics": [],
+    "preferred_depth": "intermediaire",
+    "time_budget": 30,             # transmis au contrat, non utilisé par Ameni
+    "visited_exhibits": [],
+}
+
+result = recommend(
+    profile,
+    catalog,
+    {
+        "algorithm": "v2_diversified",  # ou v1_baseline
+        "top_k": 5,
+        "only_historical": False,
+        "min_relevance": 0.15,
+        "mmr_lambda": 0.80,
+    },
+)
+
+if result["status"] == "ok":
+    for item in result["recommendations"]:
+        print(item["rank"], item["title"], item["relevance_score"])
+        print(item["explanation"])
+        # Mariem reçoit ensuite ces candidates pour construire le parcours.
+```
+
+Les entrées peuvent être des dictionnaires ou les dataclasses validées
+`VisitorProfile`, `Exhibit` et `RecommendationOptions`. Les formes `snake_case`
+du contrat et les alias camelCase (`timeBudget`, `onlyHistorical`, etc.) sont
+acceptés pour faciliter l'intégration JavaScript/Python.
+
+### Options
+
+| Option | Défaut | Rôle |
+|---|---:|---|
+| `algorithm` | `v2_diversified` | `v1_baseline` ou `v2_diversified` |
+| `top_k` | 5 | Nombre maximal de candidates, entier >= 1 |
+| `only_historical` | `false` | Exclut strictement tout `fictional_future` |
+| `min_relevance` | 0.15 | Seuil dans `[0,1]`; une liste vide est préférable à une suggestion non pertinente |
+| `mmr_lambda` | 0.80 | Poids de la pertinence dans MMR ; `1` désactive la diversité |
+
+### Statuts
+
+- `ok` : au moins une candidate est retournée ;
+- `no_relevant_exhibits` : filtres trop stricts ou correspondance sous le seuil ;
+- `no_interests` : le moteur ne devine pas les goûts du visiteur ;
+- `empty_catalog` : aucune fiche exploitable.
+
+Les avertissements sont structurés (`code`, `message`, parfois `exhibit_ids`).
+Un identifiant de visite inconnu ou un niveau de détail non reconnu ne fait pas
+planter le service.
+
+## Algorithmes
+
+### `v1_baseline` — TF-IDF transparent sur métadonnées
+
+1. Un document = catégorie + tags d'une exposition, avec features unigrammes et
+   bigrammes. **Les descriptions ne sont pas indexées** : ce n'est pas un index
+   documentaire.
+2. Pondération catégorie `2.0`, tag `1.0`, IDF lissé calculé sur le catalogue
+   courant, normalisation L2.
+3. Score = cosinus TF-IDF entre les intérêts et les métadonnées, dans `[0,1]`.
+4. Tri décroissant stable ; l'ordre du catalogue départage les égalités.
+
+### `v2_diversified` — score multi-signal + MMR
+
+**Pré-filtres stricts**, dans cet ordre :
+
+1. `visited_exhibits` ;
+2. `excluded_topics` (correspondance de mots entiers/phrases dans catégorie,
+   tags, titre ou description — « art » ne supprime pas « martien ») ;
+3. `only_historical`, si demandé.
+
+Signaux de pertinence :
+
+- **intérêt** : catégorie, tags, puis titre. Un petit dictionnaire auditable
+  gère quelques alias FR/EN (`maladies` → `médecine`, `IA` → `intelligence
+  artificielle`, etc.) sans modèle sémantique caché. Le score est la moyenne
+  des meilleures correspondances par intérêt. Une catégorie exacte vaut `1.0`,
+  un tag exact `0.95`, un titre `0.45` au maximum. Une correspondance seulement
+  partielle est plus faible. Le signal doit valoir au moins `0.20` ;
+- **niveau** : `1.0` si identique, `0.5` si adjacent, `0` si opposé. Les niveaux
+  reconnus sont `decouverte`, `intermediaire`, `approfondi` (et alias FR/EN) ;
+- **nouveauté** : `1 - similarité maximale` avec les fiches déjà vues de la
+  session. Sans historique de session valide, ce signal n'est pas inventé.
+
+Le score brut est une moyenne pondérée renormalisée sur les signaux réellement
+disponibles :
+
+```text
+intérêt = 0.78 ; niveau = 0.12 ; nouveauté = 0.10
+relevance = somme(poids_disponibles × signaux) / somme(poids_disponibles)
+```
+
+Un signal absent n'est donc ni transformé en zéro, ni présenté comme connu. Le
+score est **borné et interprétable, mais ce n'est pas une probabilité**. Une
+fiche sans correspondance d'intérêt suffisante est écartée même si son niveau
+ou sa nouveauté est élevé.
+
+MMR sélectionne ensuite les candidates :
+
+```text
+MMR = 0.80 × relevance - 0.20 × redondance_maximale_avec_la_sélection
+```
+
+La redondance combine similarité des tags (80 %) et même catégorie (20 %).
+`relevance_score` reste le score brut calibré ; le score MMR et la redondance
+sont exposés séparément dans `score_breakdown`. L'algorithme est glouton,
+déterministe et ne modifie pas le score de pertinence.
+
+### Explicabilité et statuts de réalité
+
+Chaque candidate contient :
+
+- `relevance_score` et `score_breakdown` ;
+- `reasons[]`, construites à partir des correspondances réelles ;
+- `explanation`, qui commence par le statut de réalité puis joint les raisons ;
+- `reality_status`, `reality_label` et `content_notice` ;
+- les données de fiche nécessaires à Mariem (`room_id`, `visit_duration`, etc.).
+
+Toute fiche `fictional_future` porte la mention **« Projection fictive »** et
+**« ne décrit pas un fait historique »**. Aucun texte n'est généré par un LLM.
+
+## Évaluation
+
+Le jeu `data/ameni/evaluation_profiles.json` contient **30 scénarios annotés**
+(20–40 était la cible de l'équipe) : intérêts uniques/multiples, exclusions,
+expositions déjà vues, niveaux, faible correspondance, profil vide et mode
+historique strict. Les grades 3/2/1 signifient très pertinent/pertinent/marginal.
+
+Derniers résultats **effectivement exécutés** :
+
+| Métrique | `v1_baseline` | `v2_diversified` |
+|---|---:|---:|
+| Precision@5 | 0.8960 | **0.9440** |
+| Recall@5 | 0.6215 | **0.6494** |
+| NDCG@5 | 0.8912 | **0.9414** |
+| Diversité intra-liste | 0.7405 | **0.7723** |
+| Couverture du catalogue | **0.9756** | 0.9024 |
+| Statuts attendus | 30/30 | 30/30 |
+| Violations de contrat | 0 | 0 |
+
+La couverture plus faible de v2 est un **compromis assumé** : MMR évite les
+listes redondantes et ne remplit pas les cinq places avec des fiches faibles.
+Le rapport complet, scénario par scénario, est dans
+[`evaluation/ameni/RESULTS.md`](evaluation/ameni/RESULTS.md). Les définitions
+précises (Precision avec dénominateur `k`, grades >= 2 pour Precision/Recall,
+gains exponentiels pour NDCG, distance de Jaccard des tags) sont dans
+`ameni_recommender/metrics.py`.
+
+Ces chiffres décrivent un petit jeu d'essai interne, **pas une étude
+utilisateur** et ne doivent pas être présentés comme une performance générale.
+
+## Arborescence
+
+```text
+ameni_recommender/
+  engine.py          # filtres, baseline, score v2, MMR, explications
+  models.py          # contrats validés et alias d'intégration
+  text.py            # normalisation FR/EN conservative
+  metrics.py         # Precision, Recall, NDCG, diversité, couverture
+  cli.py             # interface JSON sans dépendance
+data/ameni/
+  exhibits.json      # 32 fiches historiques + 9 fictions explicitement labelisées
+  evaluation_profiles.json
+  build_*.py         # reconstruction reproductible des données
+evaluation/ameni/
+  run_evaluation.py  # rejeu déterministe et contrôle des contrats
+  results.json       # métriques réelles
+  RESULTS.md         # rapport lisible
+  demo_outputs.json  # sorties des scénarios jury
+tests/ameni/         # tests unitaires, MMR, métriques et contrats
+examples/             # profil et démonstration
+```
+
+## Limites connues
+
+- La normalisation retire casse/accents/ponctuation mais ne fait pas de
+  racinisation agressive ni de compréhension sémantique : la qualité des tags
+  du catalogue reste importante. Les seuls synonymes reconnus sont les alias
+  explicitement listés dans `text.py` ; `interpreted_as` les expose dans le
+  détail du score.
+- MMR est en `O(k × n)` similarités après scoring, adapté à un catalogue de
+  musée ; une très grande collection demanderait un index de voisinage.
+- Les niveaux et la nouveauté ne sont utilisés que s'ils sont disponibles.
+- Les sources du catalogue de démonstration doivent être remplacées ou validées
+  avec le catalogue officiel du musée avant le rendu.
+- Les projections 2027–2046 sont des **fictions originales**, pas des prévisions.

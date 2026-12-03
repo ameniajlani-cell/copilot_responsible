@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ameni-recommender"
+version = "1.0.0"
+description = "Stateless content-based exhibit recommender for the Copilote Responsable museum project"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ameni-recommend = "ameni_recommender.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ameni_recommender*"]
+
+[tool.ruff.lint]
+# The public API deliberately reports all input-contract violations as
+# ValueError so callers can handle one exception type.
+ignore = ["TRY004"]
