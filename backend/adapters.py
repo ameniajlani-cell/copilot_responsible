@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 # ============================================================================
-# POINT DE BRANCHEMENT DES MODULES SPÉCIALISTES. Les fonctions ci-dessous sont des
-# MOCKS (le PDF de répartition demande des mocks avant les vrais algorithmes).
-#   - Ameni remplace recommend()
-#   - Mariem remplace plan()
+# POINT DE BRANCHEMENT DES MODULES SPÉCIALISTES.
+#   - Ameni : recommend() est branché sur ameni_recommender.
+#   - Mariem : plan() reste le mock glouton jusqu'à l'intégration du planner.
 # Le backend VALIDE ces sorties : une sortie hors contrat est traitée comme une panne.
 #
 # recommend(profile) -> list[dict]
@@ -20,27 +19,15 @@
 #               "explanations": [str], "warnings": [str]}
 #   room_id et visit_duration doivent être ceux du catalogue (pas de données inventées).
 # ============================================================================
-from responsible_ai.request_classifier import normalize
+from ameni_recommender import recommend_for_backend
 from .catalogue import load_catalogue
 
 
 def recommend(profile):
-    cat = load_catalogue()
-    interests = {normalize(i) for i in profile.get("interests", [])}
-    excluded = {normalize(i) for i in profile.get("excluded_topics", [])}
-    seen = set(profile.get("visited_exhibits", []))
-    scored = []
-    for ex in cat.values():
-        tags = set(ex["tags"])
-        if ex["exhibit_id"] in seen or tags & excluded:
-            continue
-        overlap = tags & interests
-        if overlap:
-            scored.append((len(overlap) / max(len(interests), 1), ex, overlap))
-    scored.sort(key=lambda t: (-t[0], t[1]["exhibit_id"]))
-    return [{"exhibit_id": ex["exhibit_id"], "rank": i + 1, "score": round(sc, 2),
-             "reason": "Proposée car vous avez choisi : " + ", ".join(sorted(ov)) + "."}
-            for i, (sc, ex, ov) in enumerate(scored)]
+    # Le catalogue du backend reste la source unique des exhibit_id.
+    # Le helper convertit la sortie interne d'Ameni vers le contrat
+    # {exhibit_id, rank, score, reason} attendu par backend/app.py.
+    return recommend_for_backend(profile, load_catalogue().values(), top_k=5)
 
 
 def plan(selected, time_budget_minutes):

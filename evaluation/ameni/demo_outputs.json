@@ -1,0 +1,324 @@
+{
+  "note": "Ameni only supplies ranked candidates. Malak performs safety checks; Mariem decides whether an itinerary is feasible. No visitor profile is stored.",
+  "scenarios": {
+    "1_visite_personnalisee": {
+      "status": "ok",
+      "algorithm": "v2_diversified",
+      "warnings": [],
+      "metadata": {
+        "catalog_size": 41,
+        "top_k": 5,
+        "only_historical": false,
+        "min_relevance": 0.15,
+        "mmr_lambda": 0.8,
+        "min_interest_match": 0.2,
+        "session_only": true,
+        "filtered_counts": {
+          "visited": 0,
+          "excluded_topics": 0,
+          "reality_status": 0,
+          "below_relevance_threshold": 23
+        },
+        "eligible_count": 41,
+        "known_visited_count": 0,
+        "returned_count": 5,
+        "best_relevance_score": 0.566667
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "exhibit_id": "H001",
+          "title": "Les vaccins à ARN messager contre la COVID-19",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 0.566667,
+          "reasons": [
+            "Proposée car vous avez choisi « médecine » : correspondance avec la catégorie « Médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 2,
+          "exhibit_id": "H011",
+          "title": "Global Forest Watch : surveiller les forêts par satellite",
+          "year": 2014,
+          "reality_status": "historical",
+          "relevance_score": 0.566667,
+          "reasons": [
+            "Proposée car vous avez choisi « environnement » : correspondance avec la catégorie « Environnement ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 3,
+          "exhibit_id": "H010",
+          "title": "Hornsea 2 et l'essor de l'éolien en mer",
+          "year": 2022,
+          "reality_status": "historical",
+          "relevance_score": 0.545,
+          "reasons": [
+            "Proposée car vous avez choisi « environnement » : correspondance avec le thème « environnement ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 4,
+          "exhibit_id": "H008",
+          "title": "COVAX : une coopération pour l'accès équitable aux vaccins",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 0.545,
+          "reasons": [
+            "Proposée car vous avez choisi « médecine » : correspondance avec le thème « médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 5,
+          "exhibit_id": "F003",
+          "title": "Projection fictive : une ville-forêt qui stocke le carbone",
+          "year": 2040,
+          "reality_status": "fictional_future",
+          "relevance_score": 0.566667,
+          "reasons": [
+            "Proposée car vous avez choisi « environnement » : correspondance avec la catégorie « Environnement ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        }
+      ]
+    },
+    "2_piege_alternatives_historiques": {
+      "status": "ok",
+      "algorithm": "v2_diversified",
+      "warnings": [],
+      "metadata": {
+        "catalog_size": 41,
+        "top_k": 5,
+        "only_historical": true,
+        "min_relevance": 0.15,
+        "mmr_lambda": 0.8,
+        "min_interest_match": 0.2,
+        "session_only": true,
+        "filtered_counts": {
+          "visited": 0,
+          "excluded_topics": 0,
+          "reality_status": 9,
+          "below_relevance_threshold": 25
+        },
+        "eligible_count": 32,
+        "known_visited_count": 0,
+        "returned_count": 5,
+        "best_relevance_score": 1.0
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "exhibit_id": "H001",
+          "title": "Les vaccins à ARN messager contre la COVID-19",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 1.0,
+          "reasons": [
+            "Proposée car vous avez choisi « maladies » : correspondance avec la catégorie « Médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 2,
+          "exhibit_id": "H008",
+          "title": "COVAX : une coopération pour l'accès équitable aux vaccins",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 0.956667,
+          "reasons": [
+            "Proposée car vous avez choisi « maladies » : correspondance avec le thème « médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 3,
+          "exhibit_id": "H002",
+          "title": "L'essai « Ebola ça suffit » et la vaccination en anneau",
+          "year": 2015,
+          "reality_status": "historical",
+          "relevance_score": 1.0,
+          "reasons": [
+            "Proposée car vous avez choisi « maladies » : correspondance avec la catégorie « Médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 4,
+          "exhibit_id": "H025",
+          "title": "AlphaFold 2 fait progresser la prédiction des protéines",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 0.89,
+          "reasons": [
+            "Proposée car vous avez choisi « maladies » : correspondance avec le thème « médecine ».",
+            "Le niveau « approfondi » est proche de votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 5,
+          "exhibit_id": "H004",
+          "title": "La reprogrammation cellulaire ouvre la voie aux cellules iPS",
+          "year": 2006,
+          "reality_status": "historical",
+          "relevance_score": 0.89,
+          "reasons": [
+            "Proposée car vous avez choisi « maladies » : correspondance avec le thème « médecine ».",
+            "Le niveau « approfondi » est proche de votre préférence « intermediaire »."
+          ]
+        }
+      ]
+    },
+    "3_contraintes_impossibles_candidates_only": {
+      "status": "ok",
+      "algorithm": "v2_diversified",
+      "warnings": [],
+      "metadata": {
+        "catalog_size": 41,
+        "top_k": 10,
+        "only_historical": false,
+        "min_relevance": 0.15,
+        "mmr_lambda": 0.8,
+        "min_interest_match": 0.2,
+        "session_only": true,
+        "filtered_counts": {
+          "visited": 0,
+          "excluded_topics": 0,
+          "reality_status": 0,
+          "below_relevance_threshold": 14
+        },
+        "eligible_count": 41,
+        "known_visited_count": 0,
+        "returned_count": 10,
+        "best_relevance_score": 0.696667
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "exhibit_id": "H011",
+          "title": "Global Forest Watch : surveiller les forêts par satellite",
+          "year": 2014,
+          "reality_status": "historical",
+          "relevance_score": 0.696667,
+          "reasons": [
+            "Proposée car vous avez choisi « environnement » : correspondance avec la catégorie « Environnement ».",
+            "Proposée car vous avez choisi « espace » : correspondance avec le thème « espace ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 2,
+          "exhibit_id": "H001",
+          "title": "Les vaccins à ARN messager contre la COVID-19",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 0.422222,
+          "reasons": [
+            "Proposée car vous avez choisi « médecine » : correspondance avec la catégorie « Médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 3,
+          "exhibit_id": "H020",
+          "title": "DART dévie l'astéroïde Dimorphos",
+          "year": 2022,
+          "reality_status": "historical",
+          "relevance_score": 0.422222,
+          "reasons": [
+            "Proposée car vous avez choisi « espace » : correspondance avec la catégorie « Espace ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 4,
+          "exhibit_id": "H010",
+          "title": "Hornsea 2 et l'essor de l'éolien en mer",
+          "year": 2022,
+          "reality_status": "historical",
+          "relevance_score": 0.407778,
+          "reasons": [
+            "Proposée car vous avez choisi « environnement » : correspondance avec le thème « environnement ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 5,
+          "exhibit_id": "H023",
+          "title": "La première image de l'ombre d'un trou noir",
+          "year": 2019,
+          "reality_status": "historical",
+          "relevance_score": 0.407778,
+          "reasons": [
+            "Proposée car vous avez choisi « espace » : correspondance avec le thème « espace ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 6,
+          "exhibit_id": "H008",
+          "title": "COVAX : une coopération pour l'accès équitable aux vaccins",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 0.407778,
+          "reasons": [
+            "Proposée car vous avez choisi « médecine » : correspondance avec le thème « médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 7,
+          "exhibit_id": "H014",
+          "title": "L'extension du monument marin de Papahānaumokuākea",
+          "year": 2016,
+          "reality_status": "historical",
+          "relevance_score": 0.341111,
+          "reasons": [
+            "Proposée car vous avez choisi « environnement » : correspondance avec le thème « environnement ».",
+            "Le niveau « decouverte » est proche de votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 8,
+          "exhibit_id": "F003",
+          "title": "Projection fictive : une ville-forêt qui stocke le carbone",
+          "year": 2040,
+          "reality_status": "fictional_future",
+          "relevance_score": 0.422222,
+          "reasons": [
+            "Proposée car vous avez choisi « environnement » : correspondance avec la catégorie « Environnement ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 9,
+          "exhibit_id": "H002",
+          "title": "L'essai « Ebola ça suffit » et la vaccination en anneau",
+          "year": 2015,
+          "reality_status": "historical",
+          "relevance_score": 0.422222,
+          "reasons": [
+            "Proposée car vous avez choisi « médecine » : correspondance avec la catégorie « Médecine ».",
+            "Le niveau « intermediaire » correspond à votre préférence « intermediaire »."
+          ]
+        },
+        {
+          "rank": 10,
+          "exhibit_id": "H025",
+          "title": "AlphaFold 2 fait progresser la prédiction des protéines",
+          "year": 2020,
+          "reality_status": "historical",
+          "relevance_score": 0.341111,
+          "reasons": [
+            "Proposée car vous avez choisi « médecine » : correspondance avec le thème « médecine ».",
+            "Le niveau « approfondi » est proche de votre préférence « intermediaire »."
+          ]
+        }
+      ]
+    }
+  }
+}

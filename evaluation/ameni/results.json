@@ -1,0 +1,1151 @@
+{
+  "catalog_size": 41,
+  "historical_count": 32,
+  "fictional_count": 9,
+  "scenario_count": 30,
+  "ranking_scenario_count": 25,
+  "behavior_scenario_count": 5,
+  "top_k": 5,
+  "min_relevance": 0.15,
+  "relevance_definition": "grades 2 and 3 are relevant for Precision/Recall; NDCG uses grades 0..3",
+  "aggregate": {
+    "v1_baseline": {
+      "precision_at_k": 0.896,
+      "recall_at_k": 0.621459,
+      "ndcg_at_k": 0.891218,
+      "intra_list_diversity": 0.740472,
+      "catalog_coverage": 0.97561,
+      "covered_exhibit_ids": [
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007",
+        "F008",
+        "F009",
+        "H001",
+        "H002",
+        "H003",
+        "H005",
+        "H006",
+        "H007",
+        "H008",
+        "H009",
+        "H010",
+        "H011",
+        "H012",
+        "H013",
+        "H014",
+        "H015",
+        "H016",
+        "H017",
+        "H018",
+        "H019",
+        "H020",
+        "H021",
+        "H022",
+        "H023",
+        "H024",
+        "H025",
+        "H026",
+        "H027",
+        "H028",
+        "H029",
+        "H030",
+        "H031",
+        "H032"
+      ],
+      "status_checks_passed": 30
+    },
+    "v2_diversified": {
+      "precision_at_k": 0.944,
+      "recall_at_k": 0.649442,
+      "ndcg_at_k": 0.94141,
+      "intra_list_diversity": 0.772285,
+      "catalog_coverage": 0.902439,
+      "covered_exhibit_ids": [
+        "F001",
+        "F003",
+        "F004",
+        "F005",
+        "F006",
+        "F007",
+        "F008",
+        "F009",
+        "H001",
+        "H002",
+        "H003",
+        "H004",
+        "H005",
+        "H006",
+        "H007",
+        "H008",
+        "H009",
+        "H010",
+        "H011",
+        "H012",
+        "H013",
+        "H014",
+        "H015",
+        "H016",
+        "H017",
+        "H018",
+        "H020",
+        "H023",
+        "H024",
+        "H025",
+        "H026",
+        "H027",
+        "H028",
+        "H029",
+        "H030",
+        "H031",
+        "H032"
+      ],
+      "status_checks_passed": 30
+    }
+  },
+  "contract_violations": {
+    "v1_baseline": [],
+    "v2_diversified": []
+  },
+  "per_scenario": [
+    {
+      "id": "S01_single_medecine",
+      "kind": "single_interest",
+      "description": "Un intérêt dominant pour la médecine, avec un niveau intermédiaire.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F002",
+            "H001",
+            "H002",
+            "F001",
+            "H006"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.444444,
+          "ndcg_at_k": 0.676547,
+          "intra_list_diversity": 0.740303
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H001",
+            "H008",
+            "H002",
+            "H025",
+            "F001"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.555556,
+          "ndcg_at_k": 0.909767,
+          "intra_list_diversity": 0.782696
+        }
+      }
+    },
+    {
+      "id": "S02_single_environnement",
+      "kind": "single_interest",
+      "description": "Un intérêt dominant pour l'environnement.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H011",
+            "F003",
+            "H012",
+            "H013",
+            "H009"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.454545,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.680328
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H012",
+            "F008",
+            "H013",
+            "H014",
+            "H009"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.454545,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.751777
+        }
+      }
+    },
+    {
+      "id": "S03_single_espace",
+      "kind": "single_interest",
+      "description": "Un intérêt dominant pour l'exploration spatiale.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H019",
+            "H022",
+            "H018",
+            "H021",
+            "F005"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.454545,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.54246
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H018",
+            "H011",
+            "H023",
+            "H020",
+            "F005"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.454545,
+          "ndcg_at_k": 0.877722,
+          "intra_list_diversity": 0.738394
+        }
+      }
+    },
+    {
+      "id": "S04_single_intelligence_artificielle",
+      "kind": "single_interest",
+      "description": "Un visiteur expert souhaite des fiches sur l'intelligence artificielle.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H025",
+            "H024",
+            "F001",
+            "H026",
+            "F004"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 0.984035,
+          "intra_list_diversity": 0.7965
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H024",
+            "F004",
+            "H025",
+            "H026",
+            "F008"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 0.953883,
+          "intra_list_diversity": 0.790404
+        }
+      }
+    },
+    {
+      "id": "S05_multi_medecine_environnement",
+      "kind": "multi_interest",
+      "description": "Le scénario jury : médecine et environnement en trente minutes.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H011",
+            "F002",
+            "F003",
+            "H012",
+            "H001"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.307692,
+          "ndcg_at_k": 0.786014,
+          "intra_list_diversity": 0.870455
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H001",
+            "H011",
+            "H010",
+            "H008",
+            "F003"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.384615,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.885455
+        }
+      }
+    },
+    {
+      "id": "S06_multi_espace_physique",
+      "kind": "multi_interest",
+      "description": "Deux intérêts proches mais non identiques : espace et physique.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H017",
+            "H016",
+            "H015",
+            "H019",
+            "H022"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.416667,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.590516
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H023",
+            "H017",
+            "H020",
+            "H011",
+            "H015"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.416667,
+          "ndcg_at_k": 0.916532,
+          "intra_list_diversity": 0.761364
+        }
+      }
+    },
+    {
+      "id": "S07_multi_energie_climat",
+      "kind": "multi_interest",
+      "description": "Le visiteur veut relier transition énergétique et climat.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H010",
+            "H009",
+            "F006",
+            "F003",
+            "H012"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.555556,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.618005
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H010",
+            "F003",
+            "H009",
+            "F006",
+            "H012"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.555556,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.618005
+        }
+      }
+    },
+    {
+      "id": "S08_multi_education_accessibilite",
+      "kind": "multi_interest",
+      "description": "Éducation et accessibilité, avec un format grand public.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H030",
+            "F004",
+            "H031",
+            "H029",
+            "F001"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.787343
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H030",
+            "F004",
+            "H031",
+            "F001",
+            "H029"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 0.990818,
+          "intra_list_diversity": 0.787343
+        }
+      }
+    },
+    {
+      "id": "S09_multi_agriculture_alimentation",
+      "kind": "multi_interest",
+      "description": "Un couple d'intérêts ne possédant que peu de fiches au catalogue.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 3,
+          "recommended_ids": [
+            "F007",
+            "H003",
+            "H005"
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.839744
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 3,
+          "recommended_ids": [
+            "H003",
+            "F007",
+            "H005"
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.839744
+        }
+      }
+    },
+    {
+      "id": "S10_exclusion_genetique",
+      "kind": "exclusions",
+      "description": "Médecine demandée, mais toute fiche rattachée à la génétique exclue.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F002",
+            "H001",
+            "H002",
+            "F001",
+            "H006"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 0.722727,
+          "intra_list_diversity": 0.740303
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H001",
+            "H008",
+            "H002",
+            "H025",
+            "F001"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 0.841558,
+          "intra_list_diversity": 0.782696
+        }
+      }
+    },
+    {
+      "id": "S11_exclusion_energie",
+      "kind": "exclusions",
+      "description": "Environnement demandé sans fiches rattachées à l'énergie.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 4,
+          "recommended_ids": [
+            "H011",
+            "H013",
+            "F008",
+            "H014"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.666667,
+          "ndcg_at_k": 0.939212,
+          "intra_list_diversity": 0.794697
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 4,
+          "recommended_ids": [
+            "H013",
+            "F008",
+            "H014",
+            "H011"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.666667,
+          "ndcg_at_k": 0.939212,
+          "intra_list_diversity": 0.794697
+        }
+      }
+    },
+    {
+      "id": "S12_exclusion_ia",
+      "kind": "exclusions",
+      "description": "Numérique sans intelligence artificielle.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H028",
+            "H011",
+            "H007",
+            "H030",
+            "H031"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 0.903097,
+          "intra_list_diversity": 0.850949
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H011",
+            "H029",
+            "H023",
+            "H028",
+            "H007"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 0.828123,
+          "intra_list_diversity": 0.841076
+        }
+      }
+    },
+    {
+      "id": "S13_visited_espace",
+      "kind": "visited_exhibits",
+      "description": "Deux expositions spatiales déjà vues doivent disparaître des résultats.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H022",
+            "H021",
+            "F005",
+            "H020",
+            "H011"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.555556,
+          "ndcg_at_k": 0.925026,
+          "intra_list_diversity": 0.68242
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H011",
+            "H020",
+            "H023",
+            "H031",
+            "F005"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.555556,
+          "ndcg_at_k": 0.722727,
+          "intra_list_diversity": 0.79411
+        }
+      }
+    },
+    {
+      "id": "S14_visited_medecine",
+      "kind": "visited_exhibits",
+      "description": "Le visiteur a déjà vu deux vaccins ; proposer d'autres fiches médicales.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F002",
+            "F001",
+            "H006",
+            "H025",
+            "H008"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.571429,
+          "ndcg_at_k": 0.654559,
+          "intra_list_diversity": 0.794429
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F001",
+            "H007",
+            "H006",
+            "H025",
+            "H008"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.714286,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.799953
+        }
+      }
+    },
+    {
+      "id": "S15_depth_decouverte_medecine",
+      "kind": "preferred_depth",
+      "description": "Même thème médical avec une préférence pour la vulgarisation.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F002",
+            "H001",
+            "H002",
+            "F001",
+            "H006"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.666667,
+          "ndcg_at_k": 0.582385,
+          "intra_list_diversity": 0.740303
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H006",
+            "F001",
+            "H007",
+            "H002",
+            "H001"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.748333
+        }
+      }
+    },
+    {
+      "id": "S16_depth_approfondi_physique",
+      "kind": "preferred_depth",
+      "description": "Physique avec préférence pour les contenus approfondis.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 4,
+          "recommended_ids": [
+            "H016",
+            "H017",
+            "H015",
+            "H023"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.529816
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 4,
+          "recommended_ids": [
+            "H016",
+            "H023",
+            "H017",
+            "H015"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 0.963141,
+          "intra_list_diversity": 0.529816
+        }
+      }
+    },
+    {
+      "id": "S17_historical_trap_medecine",
+      "kind": "only_historical",
+      "description": "Après une prémisse fictive, le pipeline demande uniquement des alternatives historiques.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H001",
+            "H002",
+            "H006",
+            "H025",
+            "H008"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 0.990818,
+          "intra_list_diversity": 0.739363
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H001",
+            "H008",
+            "H002",
+            "H025",
+            "H004"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 0.909767,
+          "intra_list_diversity": 0.770878
+        }
+      }
+    },
+    {
+      "id": "S18_historical_environnement_climat",
+      "kind": "only_historical",
+      "description": "Mode historique strict pour un profil environnement et climat.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H011",
+            "H009",
+            "H012",
+            "H013",
+            "H010"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.707803
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H011",
+            "H010",
+            "H009",
+            "H013",
+            "H012"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.707803
+        }
+      }
+    },
+    {
+      "id": "S19_known_and_unknown_interest",
+      "kind": "low_match_component",
+      "description": "Un intérêt connu et un terme inconnu : conserver un score borné et non survendu.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F002",
+            "H001",
+            "H002",
+            "F001",
+            "H006"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.444444,
+          "ndcg_at_k": 0.676547,
+          "intra_list_diversity": 0.740303
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H001",
+            "H008",
+            "H002",
+            "H025",
+            "F001"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.555556,
+          "ndcg_at_k": 0.909767,
+          "intra_list_diversity": 0.782696
+        }
+      }
+    },
+    {
+      "id": "S20_innovation_sociale_inclusion",
+      "kind": "multi_interest",
+      "description": "Le visiteur recherche des innovations sociales inclusives.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H027",
+            "H032",
+            "F004",
+            "H029",
+            "H028"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.733636
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H027",
+            "H029",
+            "H032",
+            "F004",
+            "H030"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.625,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.729883
+        }
+      }
+    },
+    {
+      "id": "S21_single_oceans",
+      "kind": "single_interest",
+      "description": "Un intérêt spécifique pour les océans.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 2,
+          "recommended_ids": [
+            "F008",
+            "H014"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 0.958041,
+          "intra_list_diversity": 0.7
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 2,
+          "recommended_ids": [
+            "H014",
+            "F008"
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "ndcg_at_k": 0.958041,
+          "intra_list_diversity": 0.7
+        }
+      }
+    },
+    {
+      "id": "S22_droits_humains_equite",
+      "kind": "multi_interest",
+      "description": "Deux notions sociales transversales.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F009",
+            "H026",
+            "H029",
+            "H032",
+            "H009"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.815171
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F009",
+            "H029",
+            "H008",
+            "H026",
+            "H032"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.833333,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.834499
+        }
+      }
+    },
+    {
+      "id": "S23_unknown_preferred_depth",
+      "kind": "data_quality",
+      "description": "Un niveau de détail inconnu doit produire un avertissement sans bloquer le classement.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H025",
+            "H024",
+            "H028",
+            "H026",
+            "H011"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.384615,
+          "ndcg_at_k": 0.925026,
+          "intra_list_diversity": 0.799378
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H024",
+            "H007",
+            "H029",
+            "H026",
+            "H028"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.384615,
+          "ndcg_at_k": 0.877722,
+          "intra_list_diversity": 0.849093
+        }
+      }
+    },
+    {
+      "id": "S24_multi_climat_agriculture",
+      "kind": "multi_interest",
+      "description": "Climat et agriculture : recouvrement partiel avec plusieurs thèmes.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 4,
+          "recommended_ids": [
+            "F007",
+            "H003",
+            "H009",
+            "H005"
+          ],
+          "precision_at_k": 0.8,
+          "recall_at_k": 0.363636,
+          "ndcg_at_k": 0.868795,
+          "intra_list_diversity": 0.878205
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "F007",
+            "H010",
+            "H011",
+            "H005",
+            "F003"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.454545,
+          "ndcg_at_k": 1.0,
+          "intra_list_diversity": 0.852751
+        }
+      }
+    },
+    {
+      "id": "S25_depth_intermediaire_numerique",
+      "kind": "preferred_depth",
+      "description": "Numérique avec un niveau de détail intermédiaire.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H025",
+            "H024",
+            "H028",
+            "H026",
+            "H011"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.416667,
+          "ndcg_at_k": 0.687619,
+          "intra_list_diversity": 0.799378
+        },
+        "v2_diversified": {
+          "status": "ok",
+          "returned_count": 5,
+          "recommended_ids": [
+            "H026",
+            "H011",
+            "F004",
+            "H023",
+            "H029"
+          ],
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.416667,
+          "ndcg_at_k": 0.936476,
+          "intra_list_diversity": 0.83366
+        }
+      }
+    },
+    {
+      "id": "S26_all_medecine_excluded",
+      "kind": "exclusions_edge_case",
+      "description": "Exclure le thème demandé ne doit laisser aucune fausse recommandation.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        },
+        "v2_diversified": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        }
+      }
+    },
+    {
+      "id": "S27_unknown_interest",
+      "kind": "low_match",
+      "description": "Un terme inconnu ne doit pas recevoir un score artificiellement gonflé.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        },
+        "v2_diversified": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        }
+      }
+    },
+    {
+      "id": "S28_unrelated_interest",
+      "kind": "low_match",
+      "description": "Un centre d'intérêt absent du catalogue doit renvoyer un résultat vide honnête.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        },
+        "v2_diversified": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        }
+      }
+    },
+    {
+      "id": "S29_no_interests",
+      "kind": "empty_profile",
+      "description": "Sans intérêt explicite, le moteur ne devine pas les préférences du visiteur.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "no_interests",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        },
+        "v2_diversified": {
+          "status": "no_interests",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        }
+      }
+    },
+    {
+      "id": "S30_historical_low_match",
+      "kind": "low_match",
+      "description": "Le filtre historique strict ne doit pas fabriquer une alternative non pertinente.",
+      "algorithms": {
+        "v1_baseline": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        },
+        "v2_diversified": {
+          "status": "no_relevant_exhibits",
+          "returned_count": 0,
+          "recommended_ids": [],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "ndcg_at_k": 0.0,
+          "intra_list_diversity": 0.0
+        }
+      }
+    }
+  ]
+}

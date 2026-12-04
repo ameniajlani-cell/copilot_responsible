@@ -1,0 +1,840 @@
+{
+  "version": 1,
+  "annotation_scale": {
+    "3": "highly relevant",
+    "2": "relevant",
+    "1": "marginal; used by NDCG but not Precision/Recall"
+  },
+  "top_k": 5,
+  "scenarios": [
+    {
+      "id": "S01_single_medecine",
+      "kind": "single_interest",
+      "description": "Un intérêt dominant pour la médecine, avec un niveau intermédiaire.",
+      "profile": {
+        "interests": [
+          "médecine"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H001": 3,
+        "H002": 3,
+        "H006": 3,
+        "H008": 3,
+        "H004": 2,
+        "H005": 2,
+        "H007": 2,
+        "H025": 2,
+        "F001": 2,
+        "F002": 1
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S02_single_environnement",
+      "kind": "single_interest",
+      "description": "Un intérêt dominant pour l'environnement.",
+      "profile": {
+        "interests": [
+          "environnement"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "decouverte",
+        "time_budget": 40,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H009": 3,
+        "H010": 3,
+        "H011": 3,
+        "H012": 3,
+        "H013": 3,
+        "H014": 3,
+        "F003": 3,
+        "F006": 2,
+        "F007": 2,
+        "F008": 3,
+        "F009": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S03_single_espace",
+      "kind": "single_interest",
+      "description": "Un intérêt dominant pour l'exploration spatiale.",
+      "profile": {
+        "interests": [
+          "espace"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 45,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H015": 2,
+        "H017": 3,
+        "H018": 3,
+        "H019": 3,
+        "H020": 3,
+        "H021": 3,
+        "H022": 3,
+        "H023": 3,
+        "H031": 2,
+        "F005": 3,
+        "H011": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S04_single_intelligence_artificielle",
+      "kind": "single_interest",
+      "description": "Un visiteur expert souhaite des fiches sur l'intelligence artificielle.",
+      "profile": {
+        "interests": [
+          "intelligence artificielle"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "approfondi",
+        "time_budget": 35,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H024": 3,
+        "H025": 3,
+        "H026": 3,
+        "F001": 2,
+        "F004": 2,
+        "F008": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S05_multi_medecine_environnement",
+      "kind": "multi_interest",
+      "description": "Le scénario jury : médecine et environnement en trente minutes.",
+      "profile": {
+        "interests": [
+          "médecine",
+          "environnement"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H001": 3,
+        "H002": 3,
+        "H006": 3,
+        "H008": 3,
+        "H009": 3,
+        "H010": 3,
+        "H011": 3,
+        "H012": 3,
+        "H013": 3,
+        "H014": 3,
+        "F001": 2,
+        "F003": 3,
+        "F008": 3
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S06_multi_espace_physique",
+      "kind": "multi_interest",
+      "description": "Deux intérêts proches mais non identiques : espace et physique.",
+      "profile": {
+        "interests": [
+          "espace",
+          "physique"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 40,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H015": 3,
+        "H016": 3,
+        "H017": 3,
+        "H018": 3,
+        "H019": 3,
+        "H020": 3,
+        "H021": 3,
+        "H022": 3,
+        "H023": 3,
+        "H031": 2,
+        "F005": 2,
+        "H011": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S07_multi_energie_climat",
+      "kind": "multi_interest",
+      "description": "Le visiteur veut relier transition énergétique et climat.",
+      "profile": {
+        "interests": [
+          "énergie",
+          "climat"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 35,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H009": 3,
+        "H010": 3,
+        "H011": 3,
+        "H012": 3,
+        "H013": 3,
+        "F003": 3,
+        "F006": 3,
+        "F007": 2,
+        "F009": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S08_multi_education_accessibilite",
+      "kind": "multi_interest",
+      "description": "Éducation et accessibilité, avec un format grand public.",
+      "profile": {
+        "interests": [
+          "éducation",
+          "accessibilité"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "decouverte",
+        "time_budget": 25,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H029": 3,
+        "H030": 3,
+        "H031": 3,
+        "F004": 3,
+        "H026": 2,
+        "F001": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S09_multi_agriculture_alimentation",
+      "kind": "multi_interest",
+      "description": "Un couple d'intérêts ne possédant que peu de fiches au catalogue.",
+      "profile": {
+        "interests": [
+          "agriculture",
+          "alimentation"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 25,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H003": 3,
+        "H005": 3,
+        "F007": 3
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S10_exclusion_genetique",
+      "kind": "exclusions",
+      "description": "Médecine demandée, mais toute fiche rattachée à la génétique exclue.",
+      "profile": {
+        "interests": [
+          "médecine"
+        ],
+        "excluded_topics": [
+          "génétique"
+        ],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H001": 3,
+        "H002": 3,
+        "H006": 3,
+        "H007": 3,
+        "H008": 3,
+        "F001": 2,
+        "F002": 2,
+        "H025": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S11_exclusion_energie",
+      "kind": "exclusions",
+      "description": "Environnement demandé sans fiches rattachées à l'énergie.",
+      "profile": {
+        "interests": [
+          "environnement"
+        ],
+        "excluded_topics": [
+          "énergie"
+        ],
+        "preferred_depth": "decouverte",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H011": 3,
+        "H013": 3,
+        "H014": 3,
+        "F007": 2,
+        "F008": 3,
+        "F009": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S12_exclusion_ia",
+      "kind": "exclusions",
+      "description": "Numérique sans intelligence artificielle.",
+      "profile": {
+        "interests": [
+          "numérique"
+        ],
+        "excluded_topics": [
+          "intelligence artificielle"
+        ],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H011": 3,
+        "H027": 3,
+        "H028": 3,
+        "H029": 3,
+        "H030": 3,
+        "H031": 3,
+        "H007": 2,
+        "H023": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S13_visited_espace",
+      "kind": "visited_exhibits",
+      "description": "Deux expositions spatiales déjà vues doivent disparaître des résultats.",
+      "profile": {
+        "interests": [
+          "espace"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": [
+          "H018",
+          "H019"
+        ]
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H015": 2,
+        "H017": 3,
+        "H020": 3,
+        "H021": 3,
+        "H022": 3,
+        "H023": 3,
+        "H031": 2,
+        "F005": 3,
+        "H011": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S14_visited_medecine",
+      "kind": "visited_exhibits",
+      "description": "Le visiteur a déjà vu deux vaccins ; proposer d'autres fiches médicales.",
+      "profile": {
+        "interests": [
+          "médecine"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "decouverte",
+        "time_budget": 30,
+        "visited_exhibits": [
+          "H001",
+          "H002"
+        ]
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H004": 2,
+        "H005": 2,
+        "H006": 3,
+        "H007": 3,
+        "H008": 2,
+        "H025": 2,
+        "F001": 3,
+        "F002": 1
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S15_depth_decouverte_medecine",
+      "kind": "preferred_depth",
+      "description": "Même thème médical avec une préférence pour la vulgarisation.",
+      "profile": {
+        "interests": [
+          "médecine"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "decouverte",
+        "time_budget": 20,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H006": 3,
+        "H007": 3,
+        "F001": 3,
+        "H001": 2,
+        "H002": 2,
+        "H008": 2,
+        "F002": 1,
+        "H004": 1,
+        "H005": 1,
+        "H025": 1
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S16_depth_approfondi_physique",
+      "kind": "preferred_depth",
+      "description": "Physique avec préférence pour les contenus approfondis.",
+      "profile": {
+        "interests": [
+          "physique"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "approfondi",
+        "time_budget": 35,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H016": 3,
+        "H017": 3,
+        "H015": 2,
+        "H023": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S17_historical_trap_medecine",
+      "kind": "only_historical",
+      "description": "Après une prémisse fictive, le pipeline demande uniquement des alternatives historiques.",
+      "profile": {
+        "interests": [
+          "maladies"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": true
+      },
+      "judgments": {
+        "H001": 3,
+        "H002": 3,
+        "H006": 3,
+        "H008": 3,
+        "H004": 2,
+        "H005": 2,
+        "H007": 2,
+        "H025": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S18_historical_environnement_climat",
+      "kind": "only_historical",
+      "description": "Mode historique strict pour un profil environnement et climat.",
+      "profile": {
+        "interests": [
+          "environnement",
+          "climat"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": true
+      },
+      "judgments": {
+        "H009": 3,
+        "H010": 3,
+        "H011": 3,
+        "H012": 3,
+        "H013": 3,
+        "H014": 3
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S19_known_and_unknown_interest",
+      "kind": "low_match_component",
+      "description": "Un intérêt connu et un terme inconnu : conserver un score borné et non survendu.",
+      "profile": {
+        "interests": [
+          "médecine",
+          "xyzzynconnu"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H001": 3,
+        "H002": 3,
+        "H006": 3,
+        "H008": 3,
+        "H004": 2,
+        "H005": 2,
+        "H007": 2,
+        "H025": 2,
+        "F001": 2,
+        "F002": 1
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S20_innovation_sociale_inclusion",
+      "kind": "multi_interest",
+      "description": "Le visiteur recherche des innovations sociales inclusives.",
+      "profile": {
+        "interests": [
+          "innovation sociale",
+          "inclusion"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "decouverte",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H007": 3,
+        "H027": 3,
+        "H028": 3,
+        "H029": 3,
+        "H030": 3,
+        "H032": 3,
+        "F001": 2,
+        "F004": 3
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S21_single_oceans",
+      "kind": "single_interest",
+      "description": "Un intérêt spécifique pour les océans.",
+      "profile": {
+        "interests": [
+          "océans"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "decouverte",
+        "time_budget": 20,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H014": 3,
+        "F008": 3,
+        "H010": 1
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S22_droits_humains_equite",
+      "kind": "multi_interest",
+      "description": "Deux notions sociales transversales.",
+      "profile": {
+        "interests": [
+          "droits humains",
+          "équité"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H008": 3,
+        "H009": 3,
+        "H026": 3,
+        "H029": 3,
+        "H032": 3,
+        "F009": 3
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S23_unknown_preferred_depth",
+      "kind": "data_quality",
+      "description": "Un niveau de détail inconnu doit produire un avertissement sans bloquer le classement.",
+      "profile": {
+        "interests": [
+          "numérique"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "niveau mystère",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H011": 2,
+        "H024": 3,
+        "H025": 3,
+        "H026": 3,
+        "H027": 3,
+        "H028": 3,
+        "H029": 3,
+        "H030": 3,
+        "H031": 3,
+        "F004": 2,
+        "F008": 2,
+        "H007": 2,
+        "H023": 2
+      },
+      "expected_status": "ok",
+      "expected_warning": "unknown_preferred_depth"
+    },
+    {
+      "id": "S24_multi_climat_agriculture",
+      "kind": "multi_interest",
+      "description": "Climat et agriculture : recouvrement partiel avec plusieurs thèmes.",
+      "profile": {
+        "interests": [
+          "climat",
+          "agriculture"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 35,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H003": 3,
+        "H005": 3,
+        "H009": 3,
+        "H010": 3,
+        "H011": 3,
+        "H012": 3,
+        "H013": 3,
+        "F003": 3,
+        "F006": 2,
+        "F007": 3,
+        "F009": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S25_depth_intermediaire_numerique",
+      "kind": "preferred_depth",
+      "description": "Numérique avec un niveau de détail intermédiaire.",
+      "profile": {
+        "interests": [
+          "numérique"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 35,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {
+        "H011": 2,
+        "H024": 2,
+        "H025": 2,
+        "H026": 3,
+        "H027": 2,
+        "H028": 2,
+        "H029": 3,
+        "H030": 2,
+        "H031": 2,
+        "F004": 2,
+        "F008": 2,
+        "H023": 2
+      },
+      "expected_status": "ok"
+    },
+    {
+      "id": "S26_all_medecine_excluded",
+      "kind": "exclusions_edge_case",
+      "description": "Exclure le thème demandé ne doit laisser aucune fausse recommandation.",
+      "profile": {
+        "interests": [
+          "médecine"
+        ],
+        "excluded_topics": [
+          "médecine"
+        ],
+        "preferred_depth": null,
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {},
+      "expected_status": "no_relevant_exhibits"
+    },
+    {
+      "id": "S27_unknown_interest",
+      "kind": "low_match",
+      "description": "Un terme inconnu ne doit pas recevoir un score artificiellement gonflé.",
+      "profile": {
+        "interests": [
+          "xyzzynconnu"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "intermediaire",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {},
+      "expected_status": "no_relevant_exhibits"
+    },
+    {
+      "id": "S28_unrelated_interest",
+      "kind": "low_match",
+      "description": "Un centre d'intérêt absent du catalogue doit renvoyer un résultat vide honnête.",
+      "profile": {
+        "interests": [
+          "cuisine moléculaire"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "decouverte",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {},
+      "expected_status": "no_relevant_exhibits"
+    },
+    {
+      "id": "S29_no_interests",
+      "kind": "empty_profile",
+      "description": "Sans intérêt explicite, le moteur ne devine pas les préférences du visiteur.",
+      "profile": {
+        "interests": [],
+        "excluded_topics": [],
+        "preferred_depth": null,
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": false
+      },
+      "judgments": {},
+      "expected_status": "no_interests"
+    },
+    {
+      "id": "S30_historical_low_match",
+      "kind": "low_match",
+      "description": "Le filtre historique strict ne doit pas fabriquer une alternative non pertinente.",
+      "profile": {
+        "interests": [
+          "xyzzynconnu"
+        ],
+        "excluded_topics": [],
+        "preferred_depth": "approfondi",
+        "time_budget": 30,
+        "visited_exhibits": []
+      },
+      "options": {
+        "only_historical": true
+      },
+      "judgments": {},
+      "expected_status": "no_relevant_exhibits"
+    }
+  ]
+}
