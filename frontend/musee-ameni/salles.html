@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les salles — Musée 2046</title>
+
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: #17120C;
+    color: #F1EBE4;
+    font-family: Arial, sans-serif;
+}
+header {
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    border-bottom: 1px solid #594a37;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+a {
+    color: #D9B27C;
+    text-decoration: none;
+}
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 5%;
+}
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: normal;
+}
+h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+}
+.intro {
+    color: #D9B27C;
+    letter-spacing: 3px;
+}
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+}
+.salle {
+    background: radial-gradient(circle at top right, #443622, #201910 65%);
+    border: 1px solid #594a37;
+    padding: 28px;
+    border-radius: 8px;
+    scroll-margin-top: 25px;
+}
+.salle:target {
+    border: 2px solid #D9B27C;
+}
+.numero {
+    color: #D9B27C;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+.date {
+    color: #D9B27C;
+}
+.salle p {
+    line-height: 1.8;
+    color: #ded1bf;
+}
+.statut {
+    display: inline-block;
+    border: 1px solid #D9B27C;
+    padding: 7px 12px;
+    font-size: 11px;
+    border-radius: 4px;
+}
+.futur {
+    border-color: #9eb0ce;
+    color: #c4d3ed;
+}
+.frise {
+    border-left: 2px solid #D9B27C;
+    margin: 35px 0;
+    padding-left: 25px;
+}
+.frise p {
+    margin: 25px 0;
+    line-height: 1.6;
+}
+.btn {
+    display: inline-block;
+    background: #D9B27C;
+    color: #17120C;
+    padding: 13px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+footer {
+    border-top: 1px solid #594a37;
+    padding: 30px;
+    text-align: center;
+    color: #D9B27C;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">Musée 2046</a>
+    <nav>
+        <a href="index.html">Accueil 3D</a>
+        <a href="#frise">Frise chronologique</a>
+        <a class="btn" href="../copilote.html">Mon copilote</a>
+    </nav>
+</header>
+
+<main>
+    <div class="intro">COLLECTION PERMANENTE</div>
+    <h1>Quarante ans de découvertes.</h1>
+    <p>Explorez neuf univers entre réussites historiques et futurs imaginés.</p>
+
+    <div class="grille" id="collection"></div>
+
+    <h1 id="frise">Voyage dans le temps</h1>
+    <div class="frise" id="chronologie"></div>
+
+    <a class="btn" href="../copilote.html">
+        Personnaliser ma visite
+    </a>
+</main>
+
+<footer>Musée 2046 — 2006 à 2046</footer>
+
+<script>
+const salles = [
+    {
+        nom: "Connexion",
+        date: "2007 – 2021",
+        debut: 2007,
+        futur: false,
+        description: "Découvrez comment les smartphones et les technologies numériques ont transformé notre manière de communiquer, de travailler et de partager les connaissances."
+    },
+    {
+        nom: "Génome",
+        date: "2012 – 2023",
+        debut: 2012,
+        futur: false,
+        description: "Explorez les progrès de la génétique et des technologies permettant de modifier le génome. Ces avancées ouvrent de nouvelles perspectives pour la recherche médicale."
+    },
+    {
+        nom: "Cosmos",
+        date: "2012 – 2022",
+        debut: 2012,
+        futur: false,
+        description: "Partez à la découverte de l'univers, des ondes gravitationnelles et des nouvelles possibilités d'observation astronomique."
+    },
+    {
+        nom: "Synapse",
+        date: "2012 – 2024",
+        debut: 2012,
+        futur: false,
+        description: "Découvrez les progrès de l'intelligence artificielle et de l'apprentissage automatique, ainsi que les enjeux liés à leur utilisation responsable."
+    },
+    {
+        nom: "Soleil",
+        date: "2015 – 2024",
+        debut: 2015,
+        futur: false,
+        description: "Explorez la transition énergétique et le développement des technologies solaires pour construire un avenir plus durable."
+    },
+    {
+        nom: "Guérison",
+        date: "2029 – 2034",
+        debut: 2029,
+        futur: true,
+        description: "Imaginons une médecine capable de proposer des traitements personnalisés selon les caractéristiques de chaque patient."
+    },
+    {
+        nom: "Abysses",
+        date: "2035 – 2038",
+        debut: 2035,
+        futur: true,
+        description: "Imaginons des technologies permettant de restaurer les écosystèmes marins et de protéger durablement la biodiversité."
+    },
+    {
+        nom: "Mars",
+        date: "2028 – 2041",
+        debut: 2028,
+        futur: true,
+        description: "Et si les humains pouvaient établir une présence durable sur Mars ? Cette salle imagine une nouvelle étape de l'exploration spatiale."
+    },
+    {
+        nom: "Étoile",
+        date: "Vers 2046",
+        debut: 2046,
+        futur: true,
+        description: "Imaginons un avenir où la fusion nucléaire contribuerait à la production d'énergie à grande échelle."
+    }
+];
+
+const collection = document.getElementById("collection");
+const chronologie = document.getElementById("chronologie");
+
+salles.forEach((salle, i) => {
+    collection.innerHTML += `
+        <article class="salle" id="salle-${i+1}">
+            <div class="numero">SALLE ${String(i+1).padStart(2,"0")}</div>
+            <h2>${salle.nom}</h2>
+            <div class="date">${salle.date}</div>
+            <p class="statut ${salle.futur ? "futur" : ""}">
+                ${salle.futur ? "PROJECTION FICTIVE" : "HISTORIQUE"}
+            </p>
+            <p>${salle.description}</p>
+        </article>
+    `;
+});
+
+salles.map((salle, i) => ({...salle, id:i+1}))
+.sort((a,b) => a.debut-b.debut)
+.forEach(salle => {
+    chronologie.innerHTML += `
+        <p>
+            <strong>${salle.date}</strong> —
+            <a href="#salle-${salle.id}">${salle.nom}</a>
+            · ${salle.futur ? "Futur imaginé" : "Historique"}
+        </p>
+    `;
+});
+</script>
+
+</body>
+</html>

@@ -479,3 +479,70 @@ button:disabled {
     }
 
 }
+/* Recommandations personnalisees */
+
+#recommandations {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.carte-recommandation {
+    background: #3b322a;
+    border: 1px solid #63564a;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px !important;
+}
+
+.carte-recommandation h3 {
+    font-size: 22px;
+    color: #fbf8f3;
+    margin: 10px 0;
+}
+
+.score-pertinence {
+    color: #d7bd94;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.barre-pertinence {
+    width: 100%;
+    height: 7px;
+    background: #63564a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.remplissage-pertinence {
+    height: 100%;
+    background: #c8b28a;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.raison-recommandation {
+    color: #ded0bc;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 14px 0;
+}
+
+.recommandation-retenue {
+    color: #b7d6ac;
+    background: rgba(183, 214, 172, 0.08);
+    border: 1px solid #718568;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.recommandation-ecartee {
+    color: #d7bd94;
+    border: 1px solid #77654d;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
