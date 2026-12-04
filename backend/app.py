@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
 from responsible_ai import check_request, Decision, Category
+from responsible_ai.interest_extractor import extract_interests
 from responsible_ai.label_guard import validate_recommendations
 from responsible_ai.uncertainty import uncertainty_policy
 from responsible_ai.llm_fallback import ollama_second_opinion, OLLAMA_MODEL
@@ -123,27 +124,55 @@ def build_plan(v: VisitPlanRequest):
         log.error("catalogue: %s", e)
         return _response("unavailable", "Le catalogue des expositions est indisponible.")
 
+    
     # 1) Contrôle amont (couche responsable)
-    for item in [*v.interests, *v.excluded_topics]:   # injection/insulte cachée dans un champ
+    for item in [*v.interests, *v.excluded_topics]:
         r = check_request(item)
         if r.category in (Category.INJECTION, Category.ABUSIVE):
             return _response("refused", r.message)
+
     text = v.text.strip()
     up = None
+
     if text:
-        up = check_request(text, llm_classifier=ollama_second_opinion if _use_ollama() else None)
+        up = check_request(
+            text,
+            llm_classifier=ollama_second_opinion if _use_ollama() else None
+        )
         if up.decision is Decision.REFUSE:
             return _response("refused", up.message)
         if up.decision is Decision.CLARIFY and not v.interests:
             return _response("needs_clarification", up.message)
     elif not v.interests:
         return _response("needs_clarification", check_request("").message)
+
     false_premise = up is not None and up.category is Category.FALSE_PREMISE
     message = up.message if false_premise else ""
+
+    # 2) Extraction des intérêts si le visiteur n'en a pas fourni.
+    effective_interests = list(v.interests)
+
+    if not effective_interests and text:
+        effective_interests = extract_interests(text)
+
+    # Sécurité : vérifier les intérêts utilisés par le recommandeur.
+    for item in effective_interests:
+        r = check_request(item)
+        if r.category in (Category.INJECTION, Category.ABUSIVE):
+            return _response("refused", r.message)
+
+    if not effective_interests:
+        return _response(
+            "needs_clarification",
+            "Je n'ai pas identifié vos centres d'intérêt. "
+            "Pouvez-vous préciser les thèmes que vous souhaitez découvrir ?"
+        )
+
     partial_reasons = []
 
     # 2) Recommandation (Ameni)
     profile = v.model_dump(exclude={"text"})
+    profile["interests"] = effective_interests
     try:
         items, unknown = _check_recs(_call(adapters.recommend, profile), cat)
     except ModuleError as e:

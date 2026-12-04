@@ -1,10 +1,30 @@
-# Python and local tooling
+
+# Python cache
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python tooling
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-.DS_Store
+
+# Logs
 *.log
-.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
