@@ -1,0 +1,517 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f4efe7;
+    color: #302820;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    background: #2e2722;
+    color: #fbf8f3;
+    border-bottom: 1px solid #5e5144;
+}
+
+.marque {
+    font: 28px Georgia, serif;
+}
+
+.marque span {
+    display: block;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 3px;
+    color: #d1bea3;
+    margin-top: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #eee6d8;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Partie principale */
+
+main {
+    max-width: 1250px;
+    padding: 38px 36px 52px;
+    margin: auto;
+}
+
+.intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 34px;
+}
+
+.rubrique {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #716454;
+    margin: 0 0 13px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: clamp(42px, 5.5vw, 68px);
+    line-height: 1.02;
+    margin: 0 0 15px;
+}
+
+h1 em {
+    color: #8b6b46;
+}
+
+.intro p:last-child {
+    color: #6e6254;
+    max-width: 540px;
+    margin-bottom: 0;
+}
+
+/* Periode du musee */
+
+.periode {
+    width: 260px;
+    flex-shrink: 0;
+    color: #8b6b46;
+    font: 23px Georgia, serif;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 5px;
+}
+
+.periode .ligne {
+    flex: 1;
+    height: 1px;
+    background: #b5a38c;
+}
+
+.periode small {
+    width: 100%;
+    font: 12px Arial, sans-serif;
+    color: #716454;
+}
+
+/* Organisation des deux colonnes */
+
+.colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panneau {
+    background: #fbf8f3;
+    border: 1px solid #d8cfc1;
+    padding: 26px;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 0 0 24px;
+}
+
+/* Formulaire */
+
+label, legend {
+    color: #3b332a;
+}
+
+.temps-titre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+output {
+    font: 23px Georgia, serif;
+    color: #755537;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 12px 0 2px;
+    accent-color: #8b6b46;
+    cursor: pointer;
+}
+
+.bornes {
+    display: flex;
+    justify-content: space-between;
+    color: #716454;
+    font-size: 11px;
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 23px 0;
+}
+
+legend {
+    margin-bottom: 10px;
+}
+
+/* Choix du mode */
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.modes label {
+    position: relative;
+    cursor: pointer;
+}
+
+.modes input {
+    position: absolute;
+    top: 9px;
+    right: 7px;
+    margin: 0;
+    accent-color: #8b6b46;
+}
+
+.modes span {
+    display: block;
+    border: 1px solid #cbbda9;
+    padding: 25px 9px 12px;
+    height: 100%;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.modes small {
+    display: block;
+    font-weight: normal;
+    font-size: 11px;
+    color: #6e6254;
+    margin-top: 5px;
+}
+
+.modes input:checked + span {
+    border-color: #98764f;
+    background: #eee4d4;
+}
+
+/* Exposition prioritaire */
+
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 16px;
+    border: 1px solid #cbbda9;
+    color: #302820;
+    background: #fffdf9;
+    font: inherit;
+}
+
+/* Salles fermees */
+
+.contraintes {
+    margin: 0 0 20px;
+    color: #6e6254;
+    font-size: 12px;
+}
+
+summary {
+    cursor: pointer;
+}
+
+.salles {
+    display: flex;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.salles input {
+    accent-color: #8b6b46;
+}
+
+/* Boutons */
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: #2e2722;
+    color: #fffaf1;
+    border: 0;
+    padding: 14px 18px;
+    font-weight: bold;
+}
+
+.principal:hover {
+    background: #514337;
+}
+
+#message {
+    color: #755537;
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+#message:empty {
+    display: none;
+}
+
+/* Panneau itineraire sombre */
+
+.parcours {
+    background: #2e2722;
+    color: #fbf8f3;
+    border-color: #4f4337;
+}
+
+.parcours .rubrique {
+    color: #d7bd94;
+}
+
+.titre-parcours {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.exemple {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #d7bd94;
+}
+
+/* Statistiques */
+
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #63564a;
+    border-bottom: 1px solid #63564a;
+    padding: 15px 0;
+}
+
+.statistiques div {
+    display: flex;
+    flex-direction: column;
+    padding-left: 16px;
+    border-left: 1px solid #63564a;
+}
+
+.statistiques div:first-child {
+    padding-left: 0;
+    border: 0;
+}
+
+.statistiques strong {
+    font: 32px Georgia, serif;
+}
+
+.statistiques strong small {
+    font-size: 16px;
+}
+
+.statistiques div > span {
+    font-size: 11px;
+    color: #d9cebf;
+}
+
+/* Liste des expositions */
+
+.etapes {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 15px;
+}
+
+.etapes li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid #63564a;
+    padding: 17px 0;
+}
+
+.numero {
+    font: 26px Georgia, serif;
+    color: #d7bd94;
+    width: 35px;
+    flex-shrink: 0;
+}
+
+.etape-info {
+    flex: 1;
+}
+
+.nature {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #d9cebf;
+}
+
+.fiction {
+    color: #e4bd85;
+}
+
+.etape-info h3 {
+    margin: 3px 0;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.etape-info p {
+    margin: 0;
+    color: #d9cebf;
+    font-size: 11px;
+}
+
+.duree {
+    white-space: nowrap;
+    color: #f0dfc5;
+    font-size: 12px;
+}
+
+/* Explications */
+
+.note {
+    border-left: 2px solid #c8b28a;
+    padding: 4px 0 4px 13px;
+}
+
+.note h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+
+.note p, .demo {
+    color: #d9cebf;
+    font-size: 12px;
+    margin: 0;
+}
+
+.demo {
+    margin-top: 13px;
+}
+
+.secondaire {
+    color: #f0dfc5;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #b5a38c;
+    margin-top: 14px;
+    padding: 0 0 3px;
+    font-size: 12px;
+}
+
+/* Footer */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    background: #2e2722;
+    color: #e1d4c1;
+    border-top: 1px solid #5e5144;
+    font-size: 11px;
+}
+
+:focus-visible {
+    outline: 2px solid #493a2c;
+    outline-offset: 3px;
+}
+
+header :focus-visible,
+.parcours :focus-visible {
+    outline-color: #e4bd85;
+}
+
+/* Adaptation aux petits ecrans */
+
+@media (max-width: 780px) {
+
+    main {
+        padding: 28px 18px;
+    }
+
+    .colonnes {
+        grid-template-columns: 1fr;
+    }
+
+    .periode {
+        display: none;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    nav {
+        gap: 16px;
+        font-size: 12px;
+    }
+
+    .panneau {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 390px) {
+
+    .modes {
+        grid-template-columns: 1fr;
+    }
+
+    .modes span {
+        padding: 12px;
+    }
+
+    .etape-info h3 {
+        font-size: 17px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

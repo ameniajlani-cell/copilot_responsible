@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planifier ma visite | Musée 2046</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0 16px;
+            border: 1px solid #cbbda9;
+            background: #fffdf9;
+            color: #302820;
+            font: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .salles {
+            flex-wrap: wrap;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .aide {
+            font-size: 11px;
+            color: #716454;
+            margin-top: -10px;
+            margin-bottom: 16px;
+        }
+
+        .note {
+            margin-top: 20px;
+        }
+
+        .parcours ul {
+            padding-left: 20px;
+        }
+
+        .parcours ul li {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .statistiques-secondaires {
+            grid-template-columns: repeat(2, 1fr);
+            border-top: none;
+        }
+
+        #trajet-salles {
+            color: #d7bd94;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        #btn-reset {
+            width: 100%;
+            margin-top: 12px;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid #8b6b46;
+            color: #755537;
+            cursor: pointer;
+        }
+
+        #btn-reset:hover {
+            background: #eee4d4;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="marque">
+            Musée 2046
+            <span>2006 — 2046</span>
+        </div>
+
+        <nav>
+            <a href="#preferences">Préparer ma visite</a>
+            <a href="#itineraire">Mon itinéraire</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="intro">
+
+            <div>
+
+                <p class="rubrique">
+                    LE MUSÉE / COPILOTE RESPONSABLE
+                </p>
+
+                <h1>
+                    Votre visite,<br>
+                    <em>à votre rythme.</em>
+                </h1>
+
+                <p>
+                    Découvrez les réussites de l'humanité
+                    selon vos intérêts et votre temps disponible.
+                </p>
+
+            </div>
+
+            <div class="periode">
+
+                <span>2006</span>
+                <span class="ligne"></span>
+                <span>2046</span>
+
+                <small>
+                    40 ans de découvertes et de perspectives
+                </small>
+
+            </div>
+
+        </section>
+
+        <div class="colonnes">
+
+            <!-- Formulaire du visiteur -->
+
+            <section class="panneau" id="preferences">
+
+                <p class="rubrique">01 / PERSONNALISATION</p>
+
+                <h2>Préparer ma visite</h2>
+
+                <form id="form-parcours">
+
+                    <!-- Centres d'interet -->
+
+                    <fieldset>
+
+                        <legend>Vos centres d'intérêt</legend>
+
+                        <div class="salles">
+
+                            <label>
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="medecine" checked>
+                                Médecine
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="environnement" checked>
+                                Environnement
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="innovation">
+                                Innovation
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="espace">
+                                Espace
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Temps disponible -->
+
+                    <label for="temps">
+                        Temps disponible (en minutes)
+                    </label>
+
+                    <input type="number"
+                           id="temps"
+                           min="1"
+                           max="600"
+                           step="1"
+                           value="30"
+                           required>
+
+                    <!-- Niveau de detail -->
+
+                    <label for="niveau">
+                        Niveau de détail
+                    </label>
+
+                    <select id="niveau">
+
+                        <option value="beginner">
+                            Découverte
+                        </option>
+
+                        <option value="standard" selected>
+                            Standard
+                        </option>
+
+                        <option value="detailed">
+                            Approfondi
+                        </option>
+
+                    </select>
+
+                    <!-- Sujets a exclure -->
+
+                    <label for="exclusions">
+                        Sujets à exclure (facultatif)
+                    </label>
+
+                    <input type="text"
+                           id="exclusions"
+                           placeholder="Ex : espace">
+
+                    <p class="aide">
+                        Laissez vide si aucun sujet ne doit être exclu.
+                    </p>
+
+                    <!-- Expositions deja visitees -->
+
+                    <label for="visitees">
+                        Expositions déjà visitées (facultatif)
+                    </label>
+
+                    <input type="text"
+                           id="visitees"
+                           placeholder="Ex : EXH-001, EXH-002">
+
+                    <p class="aide">
+                        Laissez vide pour une première visite.
+                    </p>
+
+                    <!-- Demande libre -->
+
+                    <label for="demande">
+                        Votre demande (facultatif)
+                    </label>
+
+                    <textarea id="demande"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="Que souhaitez-vous découvrir ?"></textarea>
+
+                    <!-- Bouton de generation -->
+
+                    <button class="principal"
+                            id="btn-generer"
+                            type="submit"
+                            disabled>
+
+                        Générer mon parcours
+                        <span>→</span>
+
+                    </button>
+
+                    <!-- Bouton nouvelle visite -->
+
+                    <button type="reset" id="btn-reset">
+
+                        Nouvelle visite ↻
+
+                    </button>
+
+                    <p id="message" role="status"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- Affichage des resultats -->
+
+            <section class="panneau parcours" id="itineraire">
+
+                <p class="rubrique">02 / ITINÉRAIRE</p>
+
+                <div class="titre-parcours">
+
+                    <h2>Votre parcours</h2>
+
+                    <span class="exemple" id="statut"></span>
+
+                </div>
+
+                <p id="attente">
+                    Personnalisez votre visite pour découvrir
+                    votre itinéraire.
+                </p>
+
+                <div id="resultat" hidden>
+
+                    <p id="message-api"></p>
+
+                    <!-- Statistiques principales -->
+
+                    <div class="statistiques">
+
+                        <div>
+                            <strong id="duree-totale">0</strong>
+                            <span>Durée totale (min)</span>
+                        </div>
+
+                        <div>
+                            <strong id="nombre-expositions">0</strong>
+                            <span>Expositions</span>
+                        </div>
+
+                        <div>
+                            <strong id="temps-restant">0</strong>
+                            <span>Temps restant (min)</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Durees de visite et de deplacement -->
+
+                    <div class="statistiques statistiques-secondaires">
+
+                        <div>
+                            <strong id="temps-visite">—</strong>
+                            <span>Temps de visite (min)</span>
+                        </div>
+
+                        <div>
+                            <strong id="temps-deplacement">—</strong>
+                            <span>Déplacements (min)</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Ordre des salles -->
+
+                    <div class="note">
+
+                        <h3>Ordre des salles visitées</h3>
+
+                        <p id="trajet-salles"></p>
+
+                    </div>
+
+                    <!-- Itineraire -->
+
+                    <h3>Itinéraire proposé</h3>
+
+                    <ol class="etapes" id="liste-parcours">
+                    </ol>
+
+                    <!-- Recommandations -->
+
+                    <h3>Expositions recommandées</h3>
+
+                    <ul id="recommandations">
+                    </ul>
+
+                    <!-- Explications -->
+
+                    <div class="note" id="bloc-explications">
+
+                        <h3>Pourquoi ce parcours ?</h3>
+
+                        <ul id="explications">
+                        </ul>
+
+                    </div>
+
+                    <!-- Avertissements -->
+
+                    <div class="note" id="bloc-avertissements">
+
+                        <h3>Avertissements</h3>
+
+                        <ul id="avertissements">
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        <span>Musée 2046 — Copilote Responsable</span>
+
+        <span>Nuit de l'Info 2026</span>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
