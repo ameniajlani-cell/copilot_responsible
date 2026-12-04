@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Planifier ma visite | Musée 2046</title>
 
     <link rel="stylesheet" href="style.css">
@@ -37,7 +36,7 @@
         .aide {
             font-size: 11px;
             color: #716454;
-            margin-top: -10px;
+            margin-top: 5px;
             margin-bottom: 16px;
         }
 
@@ -79,13 +78,11 @@
             background: #eee4d4;
         }
     </style>
-
 </head>
 
 <body>
 
     <header>
-
         <div class="marque">
             Musée 2046
             <span>2006 — 2046</span>
@@ -95,7 +92,6 @@
             <a href="#preferences">Préparer ma visite</a>
             <a href="#itineraire">Mon itinéraire</a>
         </nav>
-
     </header>
 
     <main>
@@ -103,7 +99,6 @@
         <section class="intro">
 
             <div>
-
                 <p class="rubrique">
                     LE MUSÉE / COPILOTE RESPONSABLE
                 </p>
@@ -117,11 +112,9 @@
                     Découvrez les réussites de l'humanité
                     selon vos intérêts et votre temps disponible.
                 </p>
-
             </div>
 
             <div class="periode">
-
                 <span>2006</span>
                 <span class="ligne"></span>
                 <span>2046</span>
@@ -129,14 +122,13 @@
                 <small>
                     40 ans de découvertes et de perspectives
                 </small>
-
             </div>
 
         </section>
 
         <div class="colonnes">
 
-            <!-- Formulaire du visiteur -->
+            <!-- Preferences du visiteur -->
 
             <section class="panneau" id="preferences">
 
@@ -145,8 +137,6 @@
                 <h2>Préparer ma visite</h2>
 
                 <form id="form-parcours">
-
-                    <!-- Centres d'interet -->
 
                     <fieldset>
 
@@ -186,8 +176,6 @@
 
                     </fieldset>
 
-                    <!-- Temps disponible -->
-
                     <label for="temps">
                         Temps disponible (en minutes)
                     </label>
@@ -199,8 +187,6 @@
                            step="1"
                            value="30"
                            required>
-
-                    <!-- Niveau de detail -->
 
                     <label for="niveau">
                         Niveau de détail
@@ -222,8 +208,6 @@
 
                     </select>
 
-                    <!-- Sujets a exclure -->
-
                     <label for="exclusions">
                         Sujets à exclure (facultatif)
                     </label>
@@ -236,21 +220,31 @@
                         Laissez vide si aucun sujet ne doit être exclu.
                     </p>
 
-                    <!-- Expositions deja visitees -->
+                    <!-- Historique automatique -->
 
-                    <label for="visitees">
-                        Expositions déjà visitées (facultatif)
-                    </label>
+                    <div class="historique">
 
-                    <input type="text"
-                           id="visitees"
-                           placeholder="Ex : EXH-001, EXH-002">
+                        <h3>Mes découvertes</h3>
 
-                    <p class="aide">
-                        Laissez vide pour une première visite.
-                    </p>
+                        <p>
+                            <strong id="total-visitees">0</strong>
+                            exposition(s) déjà visitée(s)
+                        </p>
 
-                    <!-- Demande libre -->
+                        <p class="aide">
+                            Vos découvertes sont mémorisées
+                            dans ce navigateur pour éviter
+                            les répétitions.
+                        </p>
+
+                        <ul id="historique-visites"></ul>
+
+                        <button type="button"
+                                id="btn-effacer-historique">
+                            Effacer mon historique
+                        </button>
+
+                    </div>
 
                     <label for="demande">
                         Votre demande (facultatif)
@@ -260,8 +254,6 @@
                               rows="3"
                               maxlength="500"
                               placeholder="Que souhaitez-vous découvrir ?"></textarea>
-
-                    <!-- Bouton de generation -->
 
                     <button class="principal"
                             id="btn-generer"
@@ -273,12 +265,8 @@
 
                     </button>
 
-                    <!-- Bouton nouvelle visite -->
-
                     <button type="reset" id="btn-reset">
-
                         Nouvelle visite ↻
-
                     </button>
 
                     <p id="message" role="status"></p>
@@ -288,7 +276,7 @@
             </section>
 
 
-            <!-- Affichage des resultats -->
+            <!-- Resultats du copilote -->
 
             <section class="panneau parcours" id="itineraire">
 
@@ -311,8 +299,6 @@
 
                     <p id="message-api"></p>
 
-                    <!-- Statistiques principales -->
-
                     <div class="statistiques">
 
                         <div>
@@ -332,8 +318,6 @@
 
                     </div>
 
-                    <!-- Durees de visite et de deplacement -->
-
                     <div class="statistiques statistiques-secondaires">
 
                         <div>
@@ -348,8 +332,6 @@
 
                     </div>
 
-                    <!-- Ordre des salles -->
-
                     <div class="note">
 
                         <h3>Ordre des salles visitées</h3>
@@ -358,39 +340,52 @@
 
                     </div>
 
-                    <!-- Itineraire -->
+                    <!-- Progression de la visite -->
+
+                    <div class="progression" id="bloc-progression">
+
+                        <h3>Ma progression</h3>
+
+                        <p id="texte-progression">
+                            0 exposition visitée
+                        </p>
+
+                        <div class="barre-progression">
+
+                            <div id="progression-remplissage"
+                                 style="width: 0%">
+                            </div>
+
+                        </div>
+
+                        <p id="fin-visite" hidden>
+                            Félicitations ! Vous avez terminé
+                            votre parcours.
+                        </p>
+
+                    </div>
 
                     <h3>Itinéraire proposé</h3>
 
-                    <ol class="etapes" id="liste-parcours">
-                    </ol>
-
-                    <!-- Recommandations -->
+                    <ol class="etapes" id="liste-parcours"></ol>
 
                     <h3>Expositions recommandées</h3>
 
-                    <ul id="recommandations">
-                    </ul>
-
-                    <!-- Explications -->
+                    <ul id="recommandations"></ul>
 
                     <div class="note" id="bloc-explications">
 
                         <h3>Pourquoi ce parcours ?</h3>
 
-                        <ul id="explications">
-                        </ul>
+                        <ul id="explications"></ul>
 
                     </div>
-
-                    <!-- Avertissements -->
 
                     <div class="note" id="bloc-avertissements">
 
                         <h3>Avertissements</h3>
 
-                        <ul id="avertissements">
-                        </ul>
+                        <ul id="avertissements"></ul>
 
                     </div>
 

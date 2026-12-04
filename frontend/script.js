@@ -1,11 +1,60 @@
 const formulaire = document.getElementById("form-parcours");
 const bouton = document.getElementById("btn-generer");
 const boutonReset = document.getElementById("btn-reset");
+const boutonHistorique = document.getElementById("btn-effacer-historique");
+
 const message = document.getElementById("message");
 const resultat = document.getElementById("resultat");
 const attente = document.getElementById("attente");
 
-bouton.disabled = false;
+const CLE_HISTORIQUE = "musee2046_visites";
+
+let visites = [];
+let parcoursActuel = [];
+
+
+// Recuperer les visites enregistrees
+try {
+
+    const historique = JSON.parse(
+        localStorage.getItem(CLE_HISTORIQUE) || "[]"
+    );
+
+    if (Array.isArray(historique)) {
+
+        visites = historique.filter(expo =>
+            expo &&
+            typeof expo.id === "string" &&
+            typeof expo.titre === "string"
+        );
+
+    }
+
+} catch (erreur) {
+
+    visites = [];
+
+}
+
+
+// Enregistrer les visites
+function sauvegarderVisites() {
+
+    try {
+
+        localStorage.setItem(
+            CLE_HISTORIQUE,
+            JSON.stringify(visites)
+        );
+
+    } catch (erreur) {
+
+        message.textContent =
+            "Historique disponible uniquement pour cette session.";
+
+    }
+
+}
 
 
 // Transformer un texte en liste
@@ -54,6 +103,140 @@ function natureExposition(statut) {
 }
 
 
+// Verifier si une exposition est deja visitee
+function estVisitee(id) {
+
+    return visites.some(expo => expo.id === id);
+
+}
+
+
+// Afficher l'historique
+function afficherHistorique() {
+
+    document.getElementById("total-visitees").textContent =
+        visites.length;
+
+    const titres = visites.map(expo => expo.titre);
+
+    afficherListe(
+        "historique-visites",
+        titres
+    );
+
+    boutonHistorique.disabled = visites.length === 0;
+
+}
+
+
+// Calculer la progression
+function afficherProgression() {
+
+    const total = parcoursActuel.length;
+
+    const nombreVisitees = parcoursActuel.filter(
+        expo => estVisitee(expo.exhibit_id)
+    ).length;
+
+    const pourcentage = total > 0
+        ? Math.round(nombreVisitees / total * 100)
+        : 0;
+
+    document.getElementById("bloc-progression").hidden =
+        total === 0;
+
+    document.getElementById("texte-progression").textContent =
+        nombreVisitees + " / " + total +
+        " exposition(s) visitée(s) — " +
+        pourcentage + " %";
+
+    document.getElementById("progression-remplissage")
+        .style.width = pourcentage + "%";
+
+    document.getElementById("fin-visite").hidden =
+        total === 0 || nombreVisitees !== total;
+
+}
+
+
+// Marquer ou demarquer une exposition
+function modifierVisite(expo) {
+
+    if (estVisitee(expo.exhibit_id)) {
+
+        visites = visites.filter(
+            element => element.id !== expo.exhibit_id
+        );
+
+    } else {
+
+        visites.push({
+
+            id: expo.exhibit_id,
+
+            titre: expo.title
+
+        });
+
+    }
+
+    sauvegarderVisites();
+
+    afficherHistorique();
+
+    afficherProgression();
+
+    actualiserBoutonsVisite();
+
+}
+
+
+// Actualiser les boutons des expositions
+function actualiserBoutonsVisite() {
+
+    const boutons = document.querySelectorAll(".btn-visitee");
+
+    for (const element of boutons) {
+
+        const visitee = estVisitee(element.dataset.id);
+
+        element.textContent = visitee
+            ? "✓ Exposition visitée"
+            : "Marquer comme visitée";
+
+        element.classList.toggle("terminee", visitee);
+
+        element.setAttribute("aria-pressed", String(visitee));
+
+    }
+
+}
+
+
+// Effacer l'historique
+boutonHistorique.addEventListener("click", function () {
+
+    const confirmation = confirm(
+        "Voulez-vous effacer toutes vos expositions visitées ?"
+    );
+
+    if (confirmation) {
+
+        visites = [];
+
+        sauvegarderVisites();
+
+        afficherHistorique();
+
+        afficherProgression();
+
+        actualiserBoutonsVisite();
+
+    }
+
+});
+
+
 // Envoyer les preferences au backend
 formulaire.addEventListener("submit", async function (event) {
 
@@ -63,7 +246,7 @@ formulaire.addEventListener("submit", async function (event) {
 
     document.querySelectorAll(
         'input[name="interests"]:checked'
-    ).forEach(function (element) {
+    ).forEach(element => {
 
         interests.push(element.value);
 
@@ -86,9 +269,8 @@ formulaire.addEventListener("submit", async function (event) {
             document.getElementById("exclusions").value
         ),
 
-        visited_exhibits: convertirListe(
-            document.getElementById("visitees").value
-        ),
+        // Envoyer automatiquement les expositions deja visitees
+        visited_exhibits: visites.map(expo => expo.id),
 
         text: document.getElementById("demande").value.trim()
 
@@ -96,6 +278,7 @@ formulaire.addEventListener("submit", async function (event) {
 
     bouton.disabled = true;
     boutonReset.disabled = true;
+    boutonHistorique.disabled = true;
 
     message.textContent = "Calcul du parcours en cours...";
 
@@ -149,6 +332,8 @@ formulaire.addEventListener("submit", async function (event) {
         bouton.disabled = false;
         boutonReset.disabled = false;
 
+        boutonHistorique.disabled = visites.length === 0;
+
     }
 
 });
@@ -186,9 +371,10 @@ function afficherResultat(data, budget) {
 
     const duree = data.total_duration_minutes || 0;
 
+    parcoursActuel = parcours;
+
 
     // Statistiques principales
-
     document.getElementById("duree-totale").textContent =
         duree;
 
@@ -199,8 +385,7 @@ function afficherResultat(data, budget) {
         budget - duree;
 
 
-    // Calculer le temps total de visite
-
+    // Calculer le temps de visite
     let tempsVisite = 0;
 
     for (const expo of parcours) {
@@ -211,7 +396,6 @@ function afficherResultat(data, budget) {
 
 
     // Calculer le temps de deplacement
-
     const tempsDeplacement = duree - tempsVisite;
 
     document.getElementById("temps-visite").textContent =
@@ -221,8 +405,7 @@ function afficherResultat(data, budget) {
         tempsDeplacement >= 0 ? tempsDeplacement : "—";
 
 
-    // Afficher l'ordre des salles
-
+    // Afficher les salles
     const salles = ["Entrée"];
 
     for (const expo of parcours) {
@@ -241,8 +424,7 @@ function afficherResultat(data, budget) {
             : "Aucun déplacement prévu.";
 
 
-    // Afficher les etapes du parcours
-
+    // Afficher les expositions du parcours
     const listeParcours =
         document.getElementById("liste-parcours");
 
@@ -273,7 +455,6 @@ function afficherResultat(data, budget) {
         const numero = document.createElement("div");
 
         numero.className = "numero";
-
         numero.textContent = expo.order;
 
         const infos = document.createElement("div");
@@ -302,11 +483,31 @@ function afficherResultat(data, budget) {
         description.textContent =
             expo.visit_duration + " min de visite";
 
+
+        // Bouton pour enregistrer une visite
+        const boutonVisite = document.createElement("button");
+
+        boutonVisite.type = "button";
+
+        boutonVisite.className = "btn-visitee";
+
+        boutonVisite.dataset.id = expo.exhibit_id;
+
+        boutonVisite.addEventListener("click", function () {
+
+            modifierVisite(expo);
+
+        });
+
+
+        // Ajouter les elements
         infos.appendChild(categorie);
 
         infos.appendChild(titre);
 
         infos.appendChild(description);
+
+        infos.appendChild(boutonVisite);
 
         li.appendChild(numero);
 
@@ -318,7 +519,6 @@ function afficherResultat(data, budget) {
 
 
     // Afficher les recommandations
-
     const listeRecommandations = recommandations.map(
         expo => expo.title + " — " +
             natureExposition(expo.reality_status) +
@@ -334,7 +534,6 @@ function afficherResultat(data, budget) {
 
 
     // Afficher les explications
-
     afficherListe(
         "explications",
         data.explanations || []
@@ -342,7 +541,6 @@ function afficherResultat(data, budget) {
 
 
     // Afficher les avertissements
-
     afficherListe(
         "avertissements",
         data.warnings || []
@@ -354,6 +552,11 @@ function afficherResultat(data, budget) {
     document.getElementById("bloc-explications").hidden =
         !data.explanations?.length;
 
+
+    // Mettre a jour la progression
+    afficherProgression();
+
+    actualiserBoutonsVisite();
 
     resultat.scrollIntoView({
 
@@ -368,6 +571,8 @@ function afficherResultat(data, budget) {
 
 // Nouvelle visite
 formulaire.addEventListener("reset", function () {
+
+    parcoursActuel = [];
 
     resultat.hidden = true;
     attente.hidden = false;
@@ -398,6 +603,10 @@ formulaire.addEventListener("reset", function () {
 
     afficherListe("avertissements", []);
 
+    afficherProgression();
+
+    afficherHistorique();
+
     document.getElementById("preferences").scrollIntoView({
 
         behavior: "smooth"
@@ -405,3 +614,11 @@ formulaire.addEventListener("reset", function () {
     });
 
 });
+
+
+// Initialisation de la page
+afficherHistorique();
+
+afficherProgression();
+
+bouton.disabled = false;
