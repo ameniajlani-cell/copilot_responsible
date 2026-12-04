@@ -23,6 +23,11 @@ from ameni_recommender import recommend_for_backend
 from .catalogue import load_catalogue
 
 
+import json
+from pathlib import Path
+from .planner import planifier_parcours
+
+
 def recommend(profile):
     # Le catalogue du backend reste la source unique des exhibit_id.
     # Le helper convertit la sortie interne d'Ameni vers le contrat
@@ -31,15 +36,104 @@ def recommend(profile):
 
 
 def plan(selected, time_budget_minutes):
-    used, kept = 0, []
-    for ex in selected:  # glouton par rang
-        if used + ex["visit_duration"] <= time_budget_minutes:
-            kept.append(ex); used += ex["visit_duration"]
-    kept.sort(key=lambda e: e["room_id"])  # regroupe par salle
-    dropped = [e["exhibit_id"] for e in selected if e not in kept]
-    return {"itinerary": [{"exhibit_id": e["exhibit_id"], "order": i + 1,
-                           "room_id": e["room_id"], "visit_duration": e["visit_duration"]}
-                          for i, e in enumerate(kept)],
-            "total_duration_minutes": used, "feasible": bool(kept),
-            "explanations": [f"{e} écartée : elle dépasserait le temps disponible." for e in dropped],
-            "warnings": []}
+
+    chemin = Path(__file__).resolve().parent.parent
+
+    # Charger le graphe du musee
+    with open(
+        chemin / "data" / "museum_graph.json",
+        encoding="utf-8"
+    ) as fichier:
+
+        graphe = json.load(fichier)
+
+    catalogue = load_catalogue()
+
+    expositions = []
+
+    # Preparer les expositions
+    for i, expo in enumerate(selected):
+
+        fiche = catalogue[expo["exhibit_id"]]
+
+        expositions.append({
+
+            "exhibit_id": expo["exhibit_id"],
+
+            "title": fiche["title"],
+
+            "room_id": expo["room_id"],
+
+            "visit_duration": expo["visit_duration"],
+
+            "reality_status": fiche["reality_status"],
+
+            "score": expo.get("score", 1 / (i + 1))
+
+        })
+
+    # Appeler Dijkstra et Greedy
+    resultat = planifier_parcours(
+
+        expositions,
+
+        graphe,
+
+        time_budget_minutes,
+
+        mode="equilibre"
+
+    )
+
+    itineraire = []
+
+    # Respecter le contrat API
+    for i, expo in enumerate(resultat["itinerary"]):
+
+        itineraire.append({
+
+            "exhibit_id": expo["exhibit_id"],
+
+            "order": i + 1,
+
+            "room_id": expo["room_id"],
+
+            "visit_duration": expo["visit_duration"]
+
+        })
+
+    # Identifier les expositions retenues
+    ids_retenus = {
+
+        expo["exhibit_id"]
+
+        for expo in itineraire
+
+    }
+
+    # Expliquer les expositions non retenues
+    for expo in expositions:
+
+        if expo["exhibit_id"] not in ids_retenus:
+
+            resultat["explanations"].append(
+
+                f"L'exposition « {expo['title']} » a été écartée "
+                "pour respecter les contraintes du parcours."
+
+            )
+
+    # Retourner le resultat au backend
+    return {
+
+        "itinerary": itineraire,
+
+        "total_duration_minutes": resultat["total_duration"],
+
+        "feasible": bool(itineraire),
+
+        "explanations": resultat["explanations"],
+
+        "warnings": resultat["warnings"]
+
+    }
