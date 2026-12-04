@@ -180,6 +180,25 @@ demande exploitable, Malak doit soit fournir les intérêts extraits à Ameni,
 soit décider le statut final. Ameni ne devine pas les goûts à partir de `text`
 et ne prend pas la décision de sûreté.
 
+### Branchement direct dans `backend/adapters.py`
+
+Le backend de Malak appelle `recommend(profile)` et attend une **liste**
+d'objets `{exhibit_id, rank, score, reason}`. L'adaptateur dédié évite de lui
+renvoyer le dictionnaire interne d'Ameni :
+
+```python
+from ameni_recommender import recommend_for_backend
+
+# `catalog_records` doit être le catalogue déjà validé par le backend,
+# afin que les exhibit_id soient exactement ceux de Malak et Mariem.
+def recommend(profile):
+    return recommend_for_backend(profile, catalog_records, top_k=5)
+```
+
+Le helper laisse remonter les erreurs de catalogue : le backend les transforme
+en `unavailable`, au lieu de les confondre avec une liste vide. Un profil sans
+correspondance retourne simplement `[]`.
+
 ### Réponse publique produite
 
 `to_visit_plan_response` renvoie exactement :

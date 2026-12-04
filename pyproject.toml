@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ameni-recommender"
-version = "1.1.0"
+version = "1.2.0"
 description = "Stateless content-based exhibit recommender for the Copilote Responsable museum project"
 requires-python = ">=3.10"
 dependencies = []
