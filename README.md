@@ -8,8 +8,9 @@ et pourquoi ?**
 - **Pas de RAG documentaire** : le baseline utilise uniquement les métadonnées
   `category` et `tags` ; la version améliorée ajoute le titre, le niveau et la
   nouveauté de session.
-- **Pas de planification** : `time_budget` est validé puis volontairement ignoré.
-  Mariem décide de l'ordre, des trajets et de la faisabilité.
+- **Pas de planification** : `time_budget` / `time_budget_minutes` est validé
+  puis volontairement ignoré par le ranking. Mariem décide de l'ordre, des
+  trajets et de la faisabilité.
 - **Pas de décision de sûreté** : Malak décide quand demander
   `only_historical: true`. Ameni applique ce filtre strict et étiquette toujours
   les projections fictives.
@@ -104,9 +105,113 @@ acceptés pour faciliter l'intégration JavaScript/Python.
 - `no_interests` : le moteur ne devine pas les goûts du visiteur ;
 - `empty_catalog` : aucune fiche exploitable.
 
-Les avertissements sont structurés (`code`, `message`, parfois `exhibit_ids`).
-Un identifiant de visite inconnu ou un niveau de détail non reconnu ne fait pas
-planter le service.
+Les avertissements internes sont structurés (`code`, `message`, parfois
+`exhibit_ids`). Un identifiant de visite inconnu ou un niveau de détail non
+reconnu ne fait pas planter le service.
+
+## Conformité au contrat `POST /api/visit-plan`
+
+La sortie brute d'Ameni est une sortie **interne de module**. Il ne faut pas la
+renvoyer telle quelle à l'interface : ses statuts (`ok`, `no_interests`, etc.)
+et ses avertissements objets ne sont pas le contrat HTTP public. Deux adapters
+font la jointure sans empiéter sur Malak ou Mariem :
+
+```python
+from ameni_recommender import (
+    ApiContractError,
+    profile_from_api_request,
+    recommend,
+    to_visit_plan_response,
+    unavailable_response,
+)
+
+try:
+    profile = profile_from_api_request(request_json)
+except ApiContractError as error:
+    # Le backend transforme ce dictionnaire en HTTP 422.
+    field_errors = error.errors
+    raise
+
+engine_result = recommend(
+    profile,
+    catalog,
+    {
+        "top_k": 5,
+        # Décision interne de Malak, et non champ public de la requête :
+        "only_historical": malak_requires_historical_only,
+    },
+)
+
+response = to_visit_plan_response(
+    engine_result,
+    status=malak_final_status,          # success/partial/refused/...
+    message=malak_message,
+    itinerary=mariem_itinerary,
+    total_duration_minutes=mariem_total,
+    time_budget_minutes=profile.time_budget,
+    warnings=malak_warnings,
+    explanations=mariem_explanations,
+)
+```
+
+En cas de panne ou de catalogue hors contrat, le backend peut utiliser
+`unavailable_response("...")` plutôt que de renvoyer un faux succès vide.
+
+### Requête publique acceptée
+
+| Champ public | Traitement Ameni |
+|---|---|
+| `time_budget_minutes` | **Obligatoire**, entier `1..600`, mappé vers `time_budget` ; non utilisé pour le ranking |
+| `interests` | Optionnel, 20 maximum, 80 caractères chacun |
+| `excluded_topics` | Mêmes limites ; filtre strict avec les mêmes concepts FR/EN que le matching |
+| `preferred_depth` | `beginner` → `decouverte`, `standard` → `intermediaire`, `detailed` → `approfondi` ; défaut `standard` |
+| `visited_exhibits` | IDs exclus strictement du ranking |
+| `text` | Taille `<= 500` contrôlée, mais **non transmis au moteur et non stocké** ; son sens et sa sûreté appartiennent à Malak |
+
+Les concepts français/anglais fréquents sont alignés des deux côtés
+(`médecine`/`medicine`/`health`, `environnement`/`environment`,
+`espace`/`space`, etc.). `detailed` est désormais reconnu. Le pont de matching
+est volontairement limité et auditable ; il ne remplace pas les tags du
+catalogue et ne fusionne pas « médecine » et « santé » dans le calcul de
+diversité.
+
+**Texte libre seul** : si `interests` est vide mais que `text` contient une
+demande exploitable, Malak doit soit fournir les intérêts extraits à Ameni,
+soit décider le statut final. Ameni ne devine pas les goûts à partir de `text`
+et ne prend pas la décision de sûreté.
+
+### Réponse publique produite
+
+`to_visit_plan_response` renvoie exactement :
+
+```text
+status, message, recommendations[], itinerary[], total_duration_minutes,
+warnings[], explanations[]
+```
+
+- `recommendations[]` contient `exhibit_id`, `rank`, `explanation`, `title`,
+  `category`, `reality_status`, `year`, **`score`** (alias de
+  `relevance_score`, sans exposer `score_breakdown`).
+- `warnings[]` et `explanations[]` sont des **chaînes affichables**, pas des
+  objets internes.
+- Les projections reçoivent automatiquement l'avertissement « projection
+  fictive, à présenter comme prospective, pas comme un fait ».
+- `itinerary[]` et le total viennent de Mariem. L'adapter vérifie les champs,
+  l'ordre, la positivité des durées et `total <= budget`.
+- Un `success` exige des recommandations **et** un itinéraire complet. Un
+  `refused`, `needs_clarification` ou `unavailable` ne laisse pas fuiter de
+  recommandations ou d'explications internes.
+
+Correspondance de statut si le backend ne fournit pas encore le statut final :
+
+| Statut interne Ameni | Statut public |
+|---|---|
+| `ok` + itinéraire | `success` |
+| `ok` sans itinéraire | `partial` |
+| `no_interests` | `needs_clarification` |
+| `no_relevant_exhibits` | `partial` |
+| `empty_catalog` | `unavailable` |
+| `refused` / `unavailable` | Décidés par Malak et passés explicitement |
 
 ## Algorithmes
 
@@ -116,7 +221,9 @@ planter le service.
    bigrammes. **Les descriptions ne sont pas indexées** : ce n'est pas un index
    documentaire.
 2. Pondération catégorie `2.0`, tag `1.0`, IDF lissé calculé sur le catalogue
-   courant, normalisation L2.
+   courant, normalisation L2. Les alias de matching FR/EN strictement listés
+   dans `text.py` ajoutent seulement les formes manquantes (par exemple
+   `health` peut être rapproché de `médecine` sans réécrire les tags).
 3. Score = cosinus TF-IDF entre les intérêts et les métadonnées, dans `[0,1]`.
 4. Tri décroissant stable ; l'ordre du catalogue départage les égalités.
 
@@ -133,7 +240,10 @@ Signaux de pertinence :
 
 - **intérêt** : catégorie, tags, puis titre. Un petit dictionnaire auditable
   gère quelques alias FR/EN (`maladies` → `médecine`, `IA` → `intelligence
-  artificielle`, etc.) sans modèle sémantique caché. Le score est la moyenne
+  artificielle`, etc.) sans modèle sémantique caché. Le matching utilise des
+  concepts FR/EN conservateurs ; la similarité MMR reste calculée sur les
+  concepts du catalogue pour ne pas gonfler artificiellement la diversité.
+  Le score est la moyenne
   des meilleures correspondances par intérêt. Une catégorie exacte vaut `1.0`,
   un tag exact `0.95`, un titre `0.45` au maximum. Une correspondance seulement
   partielle est plus faible. Le signal doit valoir au moins `0.20` ;
@@ -214,6 +324,7 @@ utilisateur** et ne doivent pas être présentés comme une performance généra
 ```text
 ameni_recommender/
   engine.py          # filtres, baseline, score v2, MMR, explications
+  api_contract.py    # adapter requête/réponse POST /api/visit-plan
   models.py          # contrats validés et alias d'intégration
   text.py            # normalisation FR/EN conservative
   metrics.py         # Precision, Recall, NDCG, diversité, couverture
@@ -227,7 +338,7 @@ evaluation/ameni/
   results.json       # métriques réelles
   RESULTS.md         # rapport lisible
   demo_outputs.json  # sorties des scénarios jury
-tests/ameni/         # tests unitaires, MMR, métriques et contrats
+tests/ameni/         # tests unitaires, MMR, métriques, contrats et API
 examples/             # profil et démonstration
 ```
 

@@ -23,7 +23,7 @@ from ameni_recommender.metrics import (
     recall_at_k,
 )
 from ameni_recommender.models import Exhibit
-from ameni_recommender.text import contains_token_phrase, tokenize
+from ameni_recommender.text import concept_tokens_present
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "ameni"
@@ -44,8 +44,7 @@ def _round(value: float | None) -> float | None:
 def _excluded_in_output(recommendation: dict[str, Any], topic: str) -> bool:
     """Independent output-side check of the strict exclusion contract."""
 
-    topic_tokens = tokenize(topic)
-    if not topic_tokens:
+    if not topic.strip():
         return False
     fields = [
         recommendation["category"],
@@ -53,13 +52,7 @@ def _excluded_in_output(recommendation: dict[str, Any], topic: str) -> bool:
         recommendation["title"],
         recommendation["description"],
     ]
-    for field in fields:
-        field_tokens = tokenize(field)
-        if contains_token_phrase(field_tokens, topic_tokens):
-            return True
-        if len(topic_tokens) > 1 and set(topic_tokens).issubset(field_tokens):
-            return True
-    return False
+    return any(concept_tokens_present(field, topic) for field in fields)
 
 
 def _check_output_contract(
@@ -133,14 +126,9 @@ def _validate_annotations(
             if scenario["options"].get("only_historical") and exhibit.reality_status != "historical":
                 errors.append(f"{prefix}: future judgment in a historical-only scenario")
             for topic in profile.get("excluded_topics", []):
-                topic_tokens = tokenize(topic)
                 fields = [exhibit.category, *exhibit.tags, exhibit.title, exhibit.description]
                 if any(
-                    contains_token_phrase(tokenize(field), topic_tokens)
-                    or (
-                        len(topic_tokens) > 1
-                        and set(topic_tokens).issubset(tokenize(field))
-                    )
+                    concept_tokens_present(field, topic)
                     for field in fields
                 ):
                     errors.append(f"{prefix}: judged exhibit matches excluded topic {topic!r}")

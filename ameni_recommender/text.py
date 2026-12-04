@@ -67,11 +67,11 @@ _DEPTH_ALIASES = {
     "expert": "approfondi",
     "detaille": "approfondi",
     "detaillee": "approfondi",
+    "detailed": "approfondi",
     "advanced": "approfondi",
 }
 
 DEPTH_VALUES = {"decouverte": 0, "intermediaire": 1, "approfondi": 2}
-
 
 
 # Small, explicit vocabulary bridge for frequent visitor wording. This is not
@@ -81,7 +81,6 @@ _INTEREST_ALIASES = {
     "maladies": "medecine",
     "disease": "medecine",
     "diseases": "medecine",
-    "health": "sante",
     "medicine": "medecine",
     "environment": "environnement",
     "ecologie": "environnement",
@@ -89,8 +88,10 @@ _INTEREST_ALIASES = {
     "climate": "climat",
     "ai": "intelligence artificielle",
     "ia": "intelligence artificielle",
+    "artificial intelligence": "intelligence artificielle",
     "accessibility": "accessibilite",
 }
+
 
 def normalize_text(value: str) -> str:
     """Return a lower-case, accent-free comparison form."""
@@ -166,8 +167,95 @@ def canonical_depth(value: str | None) -> str | None:
     return _DEPTH_ALIASES.get(normalized)
 
 
+# Two deliberately separate concept levels:
+#
+# * ``canonical_concept`` is conservative and is used *inside* the catalog
+#   (TF-IDF and MMR). It preserves the distinction between, for example,
+#   "médecine" and "santé" so diversity is not artificially collapsed.
+# * ``concept_token_sets`` is a small FR/EN bridge used only when comparing visitor
+#   wording with catalog metadata (and for strict exclusions). It lets
+#   "médecine", "health" and "santé" meet without changing catalog semantics.
+_METADATA_CONCEPT_ALIASES = {
+    "maladie": "maladie",
+    "maladies": "maladie",
+    "disease": "maladie",
+    "diseases": "maladie",
+    "health": "sante",
+    "medicine": "medecine",
+    "environment": "environnement",
+    "ecologie": "environnement",
+    "space": "espace",
+    "climate": "climat",
+    "ai": "intelligence artificielle",
+    "ia": "intelligence artificielle",
+    "artificial intelligence": "intelligence artificielle",
+    "accessibility": "accessibilite",
+}
+
+# Token-level matching aliases. ``health`` is intentionally broader than
+# ``médecine`` and ``santé``: it can designate either concept in a bilingual
+# catalog. The two French concepts remain distinct for matching and diversity.
+_MATCH_TOKEN_ALIASES = {
+    "health": frozenset({"sante", "medecine"}),
+    "sante": frozenset({"sante"}),
+    "medecine": frozenset({"medecine"}),
+    "medicine": frozenset({"medecine"}),
+    "maladie": frozenset({"medecine"}),
+    "maladies": frozenset({"medecine"}),
+    "disease": frozenset({"medecine"}),
+    "diseases": frozenset({"medecine"}),
+}
+
+
 def expand_interest(value: str) -> str:
     """Map a small set of common FR/EN interest aliases transparently."""
 
     normalized = normalize_text(value)
     return _INTEREST_ALIASES.get(normalized, value)
+
+
+def canonical_concept(value: str) -> str:
+    """Return the conservative FR/EN concept used inside catalog metadata."""
+
+    normalized = normalize_text(value)
+    return _METADATA_CONCEPT_ALIASES.get(normalized, normalized)
+
+
+def concept_token_sets(value: str) -> tuple[frozenset[str], ...]:
+    """Return one auditable set of matching concepts per meaningful token."""
+
+    normalized = normalize_text(value)
+    if not normalized:
+        return ()
+    if normalized in _MATCH_TOKEN_ALIASES:
+        return (_MATCH_TOKEN_ALIASES[normalized],)
+    canonical = canonical_concept(value)
+    return tuple(
+        _MATCH_TOKEN_ALIASES.get(token, frozenset({canonical_concept(token)}))
+        for token in tokenize(canonical)
+    )
+
+
+def concept_tokens(value: str) -> tuple[str, ...]:
+    """Return conservative concept tokens (kept for integration compatibility)."""
+
+    return tuple(
+        canonical_concept(token) for token in tokenize(canonical_concept(value))
+    )
+
+
+def concept_tokens_present(container: str, phrase: str) -> bool:
+    """Whether every phrase token matches a whole token in ``container``.
+
+    Matching uses the alias sets above, so "health" can match either "santé"
+    or "médecine", while "art" still cannot match inside "martien".
+    """
+
+    container_sets = concept_token_sets(container)
+    phrase_sets = concept_token_sets(phrase)
+    if not container_sets or not phrase_sets:
+        return False
+    return all(
+        any(phrase_concepts & container_concepts for container_concepts in container_sets)
+        for phrase_concepts in phrase_sets
+    )

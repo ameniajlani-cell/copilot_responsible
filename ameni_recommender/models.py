@@ -19,13 +19,27 @@ def _mapping_value(data: Mapping[str, Any], snake_name: str, camel_name: str) ->
     return data.get(camel_name)
 
 
-def _string_tuple(value: Any, field_name: str) -> tuple[str, ...]:
+def _string_tuple(
+    value: Any,
+    field_name: str,
+    *,
+    max_items: int | None = None,
+    max_item_length: int | None = None,
+) -> tuple[str, ...]:
     if value is None:
         return ()
     if isinstance(value, str) or not isinstance(value, (list, tuple)):
         raise ValueError(f"{field_name} must be a list of strings")
+    if max_items is not None and len(value) > max_items:
+        raise ValueError(f"{field_name} accepts at most {max_items} entries")
     if any(not isinstance(item, str) for item in value):
         raise ValueError(f"{field_name} must contain only strings")
+    if max_item_length is not None and any(
+        len(item) > max_item_length for item in value
+    ):
+        raise ValueError(
+            f"{field_name} entries must be at most {max_item_length} characters"
+        )
     return unique_normalized(value)
 
 
@@ -137,11 +151,25 @@ class VisitorProfile:
     visited_exhibits: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "interests", _string_tuple(self.interests, "interests"))
+        object.__setattr__(
+            self,
+            "interests",
+            _string_tuple(
+                self.interests,
+                "interests",
+                max_items=20,
+                max_item_length=80,
+            ),
+        )
         object.__setattr__(
             self,
             "excluded_topics",
-            _string_tuple(self.excluded_topics, "excluded_topics"),
+            _string_tuple(
+                self.excluded_topics,
+                "excluded_topics",
+                max_items=20,
+                max_item_length=80,
+            ),
         )
         object.__setattr__(
             self,
@@ -151,21 +179,31 @@ class VisitorProfile:
         if self.preferred_depth is not None and not isinstance(self.preferred_depth, str):
             raise ValueError("preferred_depth must be a string or null")
         if self.time_budget is not None:
-            object.__setattr__(
-                self,
-                "time_budget",
-                _finite_number(self.time_budget, "time_budget"),
-            )
+            if (
+                isinstance(self.time_budget, bool)
+                or not isinstance(self.time_budget, int)
+                or not 1 <= self.time_budget <= 600
+            ):
+                raise ValueError(
+                    "time_budget_minutes must be an integer between 1 and 600"
+                )
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> VisitorProfile:
         if not isinstance(data, Mapping):
             raise ValueError("visitor_profile must be an object")
+        time_budget = data.get("time_budget")
+        if time_budget is None:
+            time_budget = data.get("time_budget_minutes")
+        if time_budget is None:
+            time_budget = data.get("timeBudgetMinutes")
+        if time_budget is None:
+            time_budget = data.get("timeBudget")
         return cls(
             interests=data.get("interests", ()),
             excluded_topics=_mapping_value(data, "excluded_topics", "excludedTopics") or (),
             preferred_depth=_mapping_value(data, "preferred_depth", "preferredDepth"),
-            time_budget=_mapping_value(data, "time_budget", "timeBudget"),
+            time_budget=time_budget,
             visited_exhibits=_mapping_value(data, "visited_exhibits", "visitedExhibits") or (),
         )
 

@@ -15,12 +15,13 @@ from typing import Any
 from .models import Exhibit, RecommendationOptions, VisitorProfile
 from .text import (
     DEPTH_VALUES,
+    canonical_concept,
     canonical_depth,
-    contains_token_phrase,
+    concept_token_sets,
+    concept_tokens_present,
     expand_interest,
     normalize_text,
     phrase_features,
-    tokenize,
 )
 
 INTEREST_WEIGHT = 0.78
@@ -61,11 +62,19 @@ class _MetadataTfidfIndex:
     @staticmethod
     def _features_for(exhibit: Exhibit) -> dict[str, float]:
         features: dict[str, float] = {}
-        for feature in set(phrase_features(exhibit.category)):
+        category_features = set(phrase_features(canonical_concept(exhibit.category)))
+        for feature in category_features:
             features[feature] = features.get(feature, 0.0) + 2.0
+        for alias_set in concept_token_sets(exhibit.category):
+            for feature in alias_set - category_features:
+                features[feature] = features.get(feature, 0.0) + 2.0
         for tag in exhibit.tags:
-            for feature in set(phrase_features(tag)):
+            tag_features = set(phrase_features(canonical_concept(tag)))
+            for feature in tag_features:
                 features[feature] = features.get(feature, 0.0) + 1.0
+            for alias_set in concept_token_sets(tag):
+                for feature in alias_set - tag_features:
+                    features[feature] = features.get(feature, 0.0) + 1.0
         return features
 
     def _make_vector(self, features: Mapping[str, float]) -> dict[str, float]:
@@ -82,7 +91,14 @@ class _MetadataTfidfIndex:
     def query_vector(self, interests: tuple[str, ...]) -> dict[str, float]:
         features: dict[str, float] = {}
         for interest in interests:
-            for feature in set(phrase_features(expand_interest(interest))):
+            # Keep the conservative metadata form and add matching aliases:
+            # a French "médecine" query can retrieve an English "health"
+            # category without flattening the catalog's own "santé" tags.
+            search_interest = expand_interest(interest)
+            query_features = set(phrase_features(canonical_concept(search_interest)))
+            for alias_set in concept_token_sets(search_interest):
+                query_features.update(alias_set)
+            for feature in query_features:
                 features[feature] = features.get(feature, 0.0) + 1.0
         return self._make_vector(features)
 
@@ -137,54 +153,54 @@ def _validate_catalog(
 
 
 def _matches_exclusion(exhibit: Exhibit, excluded_topic: str) -> bool:
-    excluded_tokens = tokenize(excluded_topic)
-    if not excluded_tokens:
-        return False
-
-    # Structured metadata uses token-phrase matching, so excluding "art" does
-    # not accidentally exclude an unrelated word such as "martien".
+    # Exclusions use the same FR/EN concept bridge as matching, so excluding
+    # "health" also excludes a catalog tag "médecine" or "santé".
+    # Whole-token matching avoids substring accidents: "art" does not exclude
+    # an unrelated word such as "martien".
     fields = (exhibit.category, *exhibit.tags, exhibit.title, exhibit.description)
-    for field in fields:
-        field_tokens = tokenize(field)
-        if contains_token_phrase(field_tokens, excluded_tokens):
-            return True
-        if len(excluded_tokens) > 1 and set(excluded_tokens).issubset(field_tokens):
-            return True
-    return False
+    return any(
+        concept_tokens_present(field, excluded_topic) for field in fields
+    )
 
 
 def _structured_match(interest: str, value: str) -> float:
-    interest_normalized = normalize_text(interest)
-    value_normalized = normalize_text(value)
-    if not interest_normalized or not value_normalized:
-        return 0.0
-    if interest_normalized == value_normalized:
-        return 1.0
-
-    interest_tokens = set(tokenize(interest))
-    value_tokens = set(tokenize(value))
+    interest_tokens = concept_token_sets(interest)
+    value_tokens = concept_token_sets(value)
     if not interest_tokens or not value_tokens:
         return 0.0
-    overlap = interest_tokens & value_tokens
-    if not overlap:
+
+    matched = sum(
+        1
+        for interest_concepts in interest_tokens
+        if any(interest_concepts & value_concepts for value_concepts in value_tokens)
+    )
+    if matched == 0:
         return 0.0
-    interest_coverage = len(overlap) / len(interest_tokens)
-    if interest_tokens.issubset(value_tokens):
+    interest_coverage = matched / len(interest_tokens)
+    if matched == len(interest_tokens) and len(interest_tokens) == len(value_tokens):
+        return 1.0
+    if matched == len(interest_tokens):
         return 0.85 * interest_coverage
     return 0.60 * interest_coverage
 
 
-def _text_match(interest_tokens: set[str], value: str, full_score: float) -> float:
+def _text_match(
+    interest_tokens: tuple[frozenset[str], ...], value: str, full_score: float
+) -> float:
     if not interest_tokens:
         return 0.0
-    value_tokens = set(tokenize(value))
+    value_tokens = concept_token_sets(value)
     if not value_tokens:
         return 0.0
-    overlap = interest_tokens & value_tokens
-    if not overlap:
+    matched = sum(
+        1
+        for interest_concepts in interest_tokens
+        if any(interest_concepts & value_concepts for value_concepts in value_tokens)
+    )
+    if matched == 0:
         return 0.0
-    coverage = len(overlap) / len(interest_tokens)
-    if interest_tokens.issubset(value_tokens):
+    coverage = matched / len(interest_tokens)
+    if matched == len(interest_tokens):
         return full_score
     return full_score * coverage * 0.75
 
@@ -198,7 +214,7 @@ def _interest_details(
     raw_scores: list[float] = []
     for interest in profile.interests:
         search_interest = expand_interest(interest)
-        interest_tokens = set(tokenize(search_interest))
+        interest_tokens = concept_token_sets(search_interest)
         best_score = 0.0
         best_field: str | None = None
         best_value: str | None = None
@@ -259,11 +275,11 @@ def _exhibit_similarity(left: Exhibit, right: Exhibit) -> float:
     """Theme similarity used only for MMR and novelty, never for routing."""
 
     tag_similarity = _jaccard(
-        {normalize_text(tag) for tag in left.tags},
-        {normalize_text(tag) for tag in right.tags},
+        {canonical_concept(tag) for tag in left.tags},
+        {canonical_concept(tag) for tag in right.tags},
     )
     category_similarity = float(
-        normalize_text(left.category) == normalize_text(right.category)
+        canonical_concept(left.category) == canonical_concept(right.category)
     )
     return _clamp(0.8 * tag_similarity + 0.2 * category_similarity)
 
@@ -485,6 +501,8 @@ def _serialize(candidate: _Candidate, rank: int) -> dict[str, Any]:
         "source": exhibit.source,
         "depth_level": exhibit.depth_level,
         "relevance_score": _round(candidate.relevance),
+        # Alias used by the shared POST /api/visit-plan response contract.
+        "score": _round(candidate.relevance),
         "score_breakdown": breakdown,
         "reasons": list(candidate.reasons),
         # The factual-status notice travels with every explanation, so a
